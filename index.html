@@ -1,0 +1,3344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little World Made Just For Kavya 🎀</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600&family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --color-pink: #f4a5bc;
+      --color-pink-deep: #d96b8e;
+      --color-lavender: #d9c8f5;
+      --color-cream: #fff9f5;
+      --color-peach: #ffe3d3;
+      --color-surface: #ffffff;
+      --color-ink: #4a3540;
+      --color-ink-soft: #7d6270;
+      --font-heading: 'Dancing Script', cursive;
+      --font-serif: 'Playfair Display', serif;
+      --font-body: 'Quicksand', 'Inter', sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--color-ink);
+      background-color: var(--color-cream);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(244, 165, 188, 0.22), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(217, 200, 245, 0.28), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(255, 227, 211, 0.35), transparent 50%),
+        radial-gradient(rgba(217, 107, 142, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-heading { font-family: var(--font-heading); }
+    .font-serif-accent { font-family: var(--font-serif); }
+
+    /* Scrapbook paper & polaroid textures */
+    .paper-card {
+      background: var(--color-surface);
+      border: 1px solid rgba(217, 107, 142, 0.16);
+      box-shadow: 0 12px 35px -12px rgba(138, 86, 110, 0.14), 0 2px 8px rgba(138, 86, 110, 0.05);
+    }
+
+    .letter-paper {
+      background-color: #fffdf9;
+      background-image:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 31px,
+          rgba(217, 107, 142, 0.11) 32px
+        );
+      box-shadow: 0 18px 45px -15px rgba(96, 56, 75, 0.2), inset 0 0 40px rgba(255, 227, 211, 0.25);
+    }
+
+    .washi-tape {
+      position: absolute;
+      width: 96px;
+      height: 24px;
+      background: rgba(244, 165, 188, 0.45);
+      backdrop-filter: blur(2px);
+      border-left: 2px dashed rgba(255, 255, 255, 0.6);
+      border-right: 2px dashed rgba(255, 255, 255, 0.6);
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      pointer-events: none;
+    }
+
+    .polaroid-frame {
+      background: #ffffff;
+      padding: 12px 12px 42px 12px;
+      border-radius: 6px;
+      box-shadow: 0 12px 28px -10px rgba(90, 52, 70, 0.2), 0 1px 4px rgba(0, 0, 0, 0.05);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .polaroid-frame:hover {
+      transform: translateY(-6px) rotate(0deg) !important;
+      box-shadow: 0 20px 38px -12px rgba(217, 107, 142, 0.28);
+    }
+
+    .photo-placeholder {
+      background: linear-gradient(135deg, rgba(244, 165, 188, 0.22), rgba(217, 200, 245, 0.28), rgba(255, 227, 211, 0.38));
+      border: 2px dashed rgba(217, 107, 142, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--color-ink-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Animations */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+    @keyframes wiggleCute {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes heartRise {
+      0% { transform: translateY(0) scale(0.75) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.6; }
+      85% { opacity: 0.45; }
+      100% { transform: translateY(-105vh) scale(1.15) rotate(22deg); opacity: 0; }
+    }
+
+    .anim-float { animation: floatSoft 3.6s ease-in-out infinite; }
+    .anim-pulse { animation: pulseSoft 2.8s ease-in-out infinite; }
+    .anim-wiggle { animation: wiggleCute 2.4s ease-in-out infinite; }
+    .anim-spin { animation: spinSlow 14s linear infinite; }
+    .fade-in-view { animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    .floating-heart {
+      position: fixed;
+      bottom: -30px;
+      pointer-events: none;
+      z-index: 1;
+      animation: heartRise linear infinite;
+      user-select: none;
+    }
+
+    /* Envelope animation */
+    .envelope-wrapper {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+    .envelope-open .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    /* Sticker overlay layer */
+    .sticker-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 20;
+    }
+    .placed-sticker {
+      position: absolute;
+      transform-origin: center center;
+      user-select: none;
+    }
+    .placed-sticker.editable {
+      pointer-events: auto;
+      cursor: grab;
+      outline: 2px dashed rgba(217, 107, 142, 0.75);
+      outline-offset: 4px;
+      border-radius: 8px;
+    }
+    .placed-sticker.editable:active { cursor: grabbing; }
+    .placed-sticker.selected {
+      outline: 2px solid #d96b8e;
+      background: rgba(244, 165, 188, 0.14);
+    }
+
+    /* Custom scrollbars */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(255, 249, 245, 0.6); }
+    ::-webkit-scrollbar-thumb { background: rgba(217, 107, 142, 0.32); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(217, 107, 142, 0.52); }
+
+    /* Masonry layout */
+    .masonry-grid {
+      column-count: 1;
+      column-gap: 1.5rem;
+    }
+    @media (min-width: 640px) { .masonry-grid { column-count: 2; } }
+    @media (min-width: 1024px) { .masonry-grid { column-count: 3; } }
+    .masonry-item { break-inside: avoid; margin-bottom: 1.5rem; }
+
+    /* Range inputs */
+    input[type="range"] {
+      accent-color: var(--color-pink-deep);
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating Hearts Background Layer -->
+  <div id="floating-hearts-layer" aria-hidden="true"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[90] flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- Preview Draft Banner -->
+  <div id="preview-banner" class="hidden fixed top-0 inset-x-0 z-[70] bg-gradient-to-r from-pink-500 via-rose-400 to-purple-400 text-white px-4 py-2 text-xs sm:text-sm flex items-center justify-between gap-3 shadow-md">
+    <div class="flex items-center gap-2 font-medium">
+      <i data-lucide="eye" class="w-4 h-4 shrink-0"></i>
+      <span>Previewing Draft — changes aren't live for Kavya until published.</span>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="banner-publish-btn" class="px-3 py-1 rounded-full bg-white text-rose-600 font-semibold hover:bg-rose-50 transition">Publish</button>
+      <button id="banner-admin-btn" class="px-3 py-1 rounded-full bg-black/20 hover:bg-black/30 text-white font-medium transition">Back to Admin</button>
+    </div>
+  </div>
+
+  <!-- Main App Root -->
+  <div id="app-root" class="relative z-10 min-h-screen flex flex-col"></div>
+
+  <!-- Persistent Floating Music Player (visible when unlocked or previewing) -->
+  <div id="music-player-dock" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:w-[330px] z-[60] paper-card rounded-2xl p-3 backdrop-blur-md bg-white/90 border border-pink-200/70 shadow-xl transition-all">
+    <div class="flex items-center gap-3">
+      <div id="player-cover-wrap" class="w-12 h-12 rounded-xl overflow-hidden shrink-0 photo-placeholder border border-pink-200">
+        <i data-lucide="music-2" class="w-5 h-5 text-pink-400"></i>
+      </div>
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center justify-between gap-2">
+          <p id="player-title" class="text-sm font-bold truncate" style="color:var(--color-ink);">Our Birthday Song</p>
+          <button id="player-collapse-btn" title="Minimize player" class="p-1 rounded-full hover:bg-pink-50 text-pink-400">
+            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <p id="player-subtitle" class="text-xs truncate" style="color:var(--color-ink-soft);">Upload an MP3 in Admin Panel</p>
+      </div>
+    </div>
+    <div id="player-controls-body" class="mt-2.5 space-y-2">
+      <div class="flex items-center gap-2">
+        <span id="player-current-time" class="text-[11px] tabular-nums w-9 text-right" style="color:var(--color-ink-soft);">0:00</span>
+        <input id="player-progress" type="range" min="0" max="100" value="0" class="flex-1 h-1.5 cursor-pointer" />
+        <span id="player-duration" class="text-[11px] tabular-nums w-9" style="color:var(--color-ink-soft);">0:00</span>
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <button id="player-play-btn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-white shadow-sm transition active:scale-95" style="background:linear-gradient(135deg, var(--color-pink-deep), #c084fc);">
+          <i id="player-play-icon" data-lucide="play" class="w-3.5 h-3.5"></i>
+          <span id="player-play-label">Play</span>
+        </button>
+        <div class="flex items-center gap-1.5">
+          <button id="player-mute-btn" class="p-1.5 rounded-full hover:bg-pink-50" style="color:var(--color-ink-soft);" title="Mute/Unmute">
+            <i id="player-vol-icon" data-lucide="volume-2" class="w-4 h-4"></i>
+          </button>
+          <input id="player-volume" type="range" min="0" max="1" step="0.02" value="0.8" class="w-20 h-1.5 cursor-pointer" />
+        </div>
+      </div>
+    </div>
+    <audio id="bg-audio-el" preload="metadata"></audio>
+  </div>
+
+  <!-- Minimized Music Pill -->
+  <button id="music-player-pill" class="hidden fixed bottom-4 right-4 z-[60] paper-card rounded-full px-3.5 py-2 flex items-center gap-2 text-xs font-semibold shadow-lg hover:scale-105 transition" style="color:var(--color-pink-deep);">
+    <i data-lucide="music" class="w-4 h-4"></i>
+    <span id="player-pill-label">Music</span>
+  </button>
+
+  <!-- Photo Crop & Resize Modal -->
+  <div id="crop-modal" class="hidden fixed inset-0 z-[85] bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border border-pink-100 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-bold" style="color:var(--color-ink);">Crop &amp; Resize Photo</h3>
+          <p class="text-xs" style="color:var(--color-ink-soft);">Drag the image to position, adjust zoom &amp; aspect ratio.</p>
+        </div>
+        <button id="crop-close-btn" class="p-2 rounded-full hover:bg-pink-50 text-gray-500"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="relative bg-pink-50/60 rounded-2xl overflow-hidden border border-pink-200 flex items-center justify-center h-64 sm:h-72 select-none">
+        <canvas id="crop-canvas" width="480" height="320" class="max-w-full max-h-full cursor-move rounded-xl"></canvas>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <div>
+          <label class="font-semibold block mb-1">Zoom (<span id="crop-zoom-val">100%</span>)</label>
+          <input id="crop-zoom" type="range" min="0.5" max="3" step="0.05" value="1" class="w-full" />
+        </div>
+        <div>
+          <label class="font-semibold block mb-1">Aspect Ratio</label>
+          <select id="crop-aspect" class="w-full rounded-xl border border-pink-200 px-2.5 py-1.5 bg-white">
+            <option value="free">Original</option>
+            <option value="1">1:1 Square</option>
+            <option value="0.8">4:5 Polaroid</option>
+            <option value="1.333">4:3 Classic</option>
+            <option value="1.777">16:9 Wide</option>
+          </select>
+        </div>
+        <div>
+          <label class="font-semibold block mb-1">Output Width</label>
+          <select id="crop-width" class="w-full rounded-xl border border-pink-200 px-2.5 py-1.5 bg-white">
+            <option value="800">800px (Fast)</option>
+            <option value="1200" selected>1200px (Balanced)</option>
+            <option value="1600">1600px (High Res)</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-pink-100">
+        <button id="crop-cancel-btn" class="px-4 py-2 rounded-xl text-sm font-medium bg-gray-100 hover:bg-gray-200 transition">Cancel</button>
+        <button id="crop-apply-btn" class="px-5 py-2 rounded-xl text-sm font-semibold text-white shadow-sm transition" style="background:linear-gradient(135deg, var(--color-pink-deep), #c084fc);">Save Photo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal for Memories -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-[85] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="relative max-w-3xl w-full bg-white rounded-3xl p-4 sm:p-5 shadow-2xl">
+      <button id="lightbox-close" class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-white shadow-lg flex items-center justify-center text-rose-500 hover:scale-105 transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <img id="lightbox-img" src="" alt="Memory" class="w-full max-h-[70vh] object-contain rounded-2xl bg-pink-50/40" />
+      <p id="lightbox-caption" class="mt-3 text-center font-heading text-2xl" style="color:var(--color-ink);"></p>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal (no window.confirm) -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-[95] bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-pink-100 space-y-4">
+      <h3 id="confirm-title" class="text-lg font-bold" style="color:var(--color-ink);">Confirm Action</h3>
+      <p id="confirm-body" class="text-sm" style="color:var(--color-ink-soft);"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="confirm-cancel" class="px-4 py-2 rounded-xl text-sm font-medium bg-gray-100 hover:bg-gray-200">Cancel</button>
+        <button id="confirm-ok" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-500 hover:bg-rose-600">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. CRYPTO UTILITIES (Salted SHA-256 for preview; backend uses bcrypt)
+         ===================================================================== */
+      async function sha256Hex(str) {
+        if (window.crypto && window.crypto.subtle) {
+          const buf = new TextEncoder().encode(str);
+          const hash = await window.crypto.subtle.digest('SHA-256', buf);
+          return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        // Fallback deterministic hash if subtle crypto unavailable in non-secure context
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return ('00000000' + (h >>> 0).toString(16)).slice(-8);
+      }
+
+      function uid(prefix) {
+        return prefix + '_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+      }
+
+      /* =====================================================================
+         2. PERSISTENT STORAGE ENGINE (Supabase Cloud + Backend API + IndexedDB Blob Store)
+         ===================================================================== */
+      const DB_NAME = 'KavyaBirthdayWorldDB_v1';
+      const DB_VERSION = 2;
+      const STORE_NAME = 'kv_store';
+      const BLOB_STORE = 'media_blobs';
+      let memoryFallbackStore = {};
+      const resolvedMediaUrls = new Map(); // idb://key -> live blob: URL
+      let backendApiAvailable = false;
+
+      function openDB() {
+        return new Promise((resolve, reject) => {
+          try {
+            if (!window.indexedDB) return reject(new Error('IndexedDB unavailable'));
+            const req = indexedDB.open(DB_NAME, DB_VERSION);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains(STORE_NAME)) {
+                db.createObjectStore(STORE_NAME);
+              }
+              if (!db.objectStoreNames.contains(BLOB_STORE)) {
+                db.createObjectStore(BLOB_STORE);
+              }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      async function dbGet(key, storeName = STORE_NAME) {
+        try {
+          const db = await openDB();
+          return await new Promise((resolve, reject) => {
+            const tx = db.transaction(storeName, 'readonly');
+            const req = tx.objectStore(storeName).get(key);
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          });
+        } catch {
+          return memoryFallbackStore[storeName + ':' + key];
+        }
+      }
+
+      async function dbSet(key, val, storeName = STORE_NAME) {
+        memoryFallbackStore[storeName + ':' + key] = val;
+        try {
+          const db = await openDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(storeName, 'readwrite');
+            const req = tx.objectStore(storeName).put(val, key);
+            req.onsuccess = () => resolve();
+            req.onerror = () => reject(req.error);
+          });
+          return true;
+        } catch (err) {
+          console.warn('IndexedDB write fallback:', err);
+          return false;
+        }
+      }
+
+      async function hydrateAllLocalBlobs() {
+        try {
+          const db = await openDB();
+          await new Promise((resolve) => {
+            const tx = db.transaction(BLOB_STORE, 'readonly');
+            const store = tx.objectStore(BLOB_STORE);
+            const req = store.openCursor();
+            req.onsuccess = (e) => {
+              const cursor = e.target.result;
+              if (cursor) {
+                const refKey = 'idb://' + cursor.key;
+                if (!resolvedMediaUrls.has(refKey) && cursor.value instanceof Blob) {
+                  resolvedMediaUrls.set(refKey, URL.createObjectURL(cursor.value));
+                }
+                cursor.continue();
+              } else {
+                resolve();
+              }
+            };
+            req.onerror = () => resolve();
+          });
+        } catch {
+          // Ignore if IndexedDB unavailable
+        }
+      }
+
+      function resolveMediaUrl(ref) {
+        if (!ref || typeof ref !== 'string') return '';
+        if (ref.startsWith('idb://')) {
+          return resolvedMediaUrls.get(ref) || '';
+        }
+        return ref;
+      }
+
+      function dataUrlToBlob(dataUrl) {
+        const parts = dataUrl.split(',');
+        const mimeMatch = parts[0].match(/:(.*?);/);
+        const mime = mimeMatch ? mimeMatch[1] : 'application/octet-stream';
+        const bin = atob(parts[1]);
+        const arr = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        return new Blob([arr], { type: mime });
+      }
+
+      function hasSupabaseCloud() {
+        return !!(appState.cloud.supabaseUrl && appState.cloud.supabaseAnonKey && appState.cloud.supabaseUrl.startsWith('https://'));
+      }
+
+      function canProbeSameOriginApi() {
+        try {
+          const proto = window.location && window.location.protocol;
+          const host = window.location && window.location.hostname;
+          return (proto === 'https:' || proto === 'http:') && !!host && host !== 'localhost' && host !== '127.0.0.1' && !host.endsWith('.local');
+        } catch {
+          return false;
+        }
+      }
+
+      async function detectBackendApi() {
+        if (!canProbeSameOriginApi()) {
+          backendApiAvailable = false;
+          return false;
+        }
+        try {
+          const res = await fetch('/api/health', { method: 'GET', credentials: 'same-origin' });
+          backendApiAvailable = res.ok;
+          return backendApiAvailable;
+        } catch {
+          backendApiAvailable = false;
+          return false;
+        }
+      }
+
+      async function uploadMediaAsset(fileOrDataUrl, opts = {}) {
+        const bucket = opts.bucket || 'photos';
+        const section = opts.section || 'general';
+        const blob = (fileOrDataUrl instanceof Blob)
+          ? fileOrDataUrl
+          : dataUrlToBlob(fileOrDataUrl);
+        const mimeType = opts.mimeType || blob.type || (bucket === 'audio' ? 'audio/mpeg' : 'image/jpeg');
+        const ext = mimeType.includes('png') ? 'png'
+          : mimeType.includes('webp') ? 'webp'
+          : mimeType.includes('svg') ? 'svg'
+          : mimeType.includes('gif') ? 'gif'
+          : mimeType.includes('mpeg') || mimeType.includes('mp3') ? 'mp3'
+          : 'jpg';
+        const safeBase = (opts.fileName || `${section}-${Date.now()}.${ext}`).replace(/[^a-zA-Z0-9._-]/g, '_');
+        const storagePath = `${section}/${Date.now()}_${safeBase}`;
+
+        // Tier 1: Direct Supabase Storage (when configured)
+        if (hasSupabaseCloud()) {
+          try {
+            const base = appState.cloud.supabaseUrl.replace(/\/$/, '');
+            const uploadRes = await fetch(`${base}/storage/v1/object/${bucket}/${storagePath}`, {
+              method: 'POST',
+              headers: {
+                'apikey': appState.cloud.supabaseAnonKey,
+                'Authorization': `Bearer ${appState.cloud.supabaseAnonKey}`,
+                'Content-Type': mimeType,
+                'x-upsert': 'true'
+              },
+              body: blob
+            });
+            if (uploadRes.ok) {
+              const publicUrl = `${base}/storage/v1/object/public/${bucket}/${storagePath}`;
+              // Record metadata in media_assets table (best-effort)
+              fetch(`${base}/rest/v1/media_assets`, {
+                method: 'POST',
+                headers: {
+                  'apikey': appState.cloud.supabaseAnonKey,
+                  'Authorization': `Bearer ${appState.cloud.supabaseAnonKey}`,
+                  'Content-Type': 'application/json',
+                  'Prefer': 'return=minimal'
+                },
+                body: JSON.stringify({
+                  section,
+                  kind: bucket === 'audio' ? 'audio' : bucket === 'stickers' ? 'sticker' : 'photo',
+                  file_name: safeBase,
+                  mime_type: mimeType,
+                  storage_bucket: bucket,
+                  storage_path: storagePath,
+                  public_url: publicUrl
+                })
+              }).catch(() => {});
+              return { url: publicUrl, storage: 'supabase', fileName: safeBase, mimeType, section };
+            }
+          } catch (err) {
+            console.warn('Supabase upload failed, falling back:', err);
+          }
+        }
+
+        // Tier 2: Hosted Express Backend (/api/admin/upload/:bucket)
+        if (backendApiAvailable) {
+          try {
+            const fd = new FormData();
+            fd.append('file', blob, safeBase);
+            fd.append('section', section);
+            const res = await fetch(`/api/admin/upload/${bucket}?section=${encodeURIComponent(section)}`, {
+              method: 'POST',
+              credentials: 'same-origin',
+              body: fd
+            });
+            if (res.ok) {
+              const json = await res.json();
+              if (json && json.url) {
+                return { url: json.url, storage: 'server', fileName: safeBase, mimeType, section };
+              }
+            }
+          } catch (err) {
+            console.warn('Backend upload failed, falling back to IndexedDB:', err);
+          }
+        }
+
+        // Tier 3: Persistent IndexedDB Binary Blob Store (zero-duplication idb:// reference)
+        const mediaId = uid('media');
+        const ref = 'idb://' + mediaId;
+        await dbSet(mediaId, blob, BLOB_STORE);
+        const objUrl = URL.createObjectURL(blob);
+        resolvedMediaUrls.set(ref, objUrl);
+        return { url: ref, storage: 'indexeddb', fileName: safeBase, mimeType, section };
+      }
+
+      /* =====================================================================
+         3. DEFAULT SITE DATA (Strictly placeholder-only, ZERO auto stickers,
+            ZERO fake personal memories, ZERO stock photos)
+         ===================================================================== */
+      const SCREEN_META = [
+        { id: 'password', label: 'Password Entry' },
+        { id: 'welcome', label: 'Welcome Screen' },
+        { id: 'message', label: 'Birthday Message' },
+        { id: 'memories', label: 'Our Little Memories' },
+        { id: 'reasons', label: 'Reasons You Are Special' },
+        { id: 'letter', label: 'Birthday Letter' },
+        { id: 'surprise', label: 'Final Surprise' }
+      ];
+
+      function createDefaultSiteContent() {
+        return {
+          projectName: 'A Little World Made Just For Kavya 🎀',
+          theme: {
+            pink: '#f4a5bc',
+            pinkDeep: '#d96b8e',
+            lavender: '#d9c8f5',
+            cream: '#fff9f5',
+            peach: '#ffe3d3',
+            surface: '#ffffff',
+            ink: '#4a3540',
+            headingFont: "'Dancing Script', cursive",
+            bodyFont: "'Quicksand', 'Inter', sans-serif",
+            floatingHearts: true,
+            confettiOnWelcome: true
+          },
+          sections: [
+            { id: 'welcome', title: 'Welcome', enabled: true, custom: false },
+            { id: 'message', title: 'A Little Message', enabled: true, custom: false },
+            { id: 'memories', title: 'Our Memories', enabled: true, custom: false },
+            { id: 'reasons', title: 'Why You’re Special', enabled: true, custom: false },
+            { id: 'letter', title: 'Birthday Letter', enabled: true, custom: false },
+            { id: 'surprise', title: 'Final Surprise', enabled: true, custom: false }
+          ],
+          passwordScreen: {
+            welcomeMessage: 'A little surprise is waiting for you, bhondu 🎀',
+            subtitle: 'Enter our secret little word to step inside…',
+            buttonLabel: 'Open My Surprise ✨',
+            hint: '',
+            bgPhoto: null,
+            bgOverlayOpacity: 0.35
+          },
+          welcomeScreen: {
+            heading: 'HAPPY BIRTHDAY BHONDUUU! 🎀',
+            subtitle: 'A little corner of the world, crafted with all my love just for you.',
+            buttonLabel: 'Explore Your Little World 💗',
+            photo: null,
+            photoCaption: 'Your favorite photo goes here ✨',
+            bgPhoto: null
+          },
+          messageScreen: {
+            heading: 'A Little Message For You 💌',
+            body: 'Write your own heartfelt birthday message for Kavya here using the Admin Panel.\n\nEverything in this little world is yours to personalize—every word, every photograph, every sticker, and every song.',
+            photo: null,
+            photoCaption: 'Optional personal photo',
+            bgPhoto: null
+          },
+          memoriesScreen: {
+            heading: 'Our Little Memories 📸',
+            subtitle: 'Upload your own photographs, write captions, rearrange them, and pick your favorite scrapbook layout.',
+            layout: 'polaroid', // polaroid | masonry | carousel | grid
+            bgPhoto: null,
+            photos: [] // Starts empty with attractive placeholders until user uploads!
+          },
+          reasonsScreen: {
+            heading: 'Reasons Why You Are Special 🌷',
+            subtitle: 'Add as many or as few cards as you wish in the Admin Panel.',
+            displayCount: 0, // 0 = show all cards
+            bgPhoto: null,
+            cards: [
+              {
+                id: 'reason_starter_1',
+                heading: 'Your First Reason ✨',
+                description: 'Edit this card in the Admin Panel, upload an optional photograph, change its decoration style, and add as many cards as you want.',
+                photo: null,
+                decoration: 'ribbon' // ribbon | heart | sparkle | bow | flower | none
+              }
+            ]
+          },
+          letterScreen: {
+            heading: 'A Special Birthday Letter ✉️',
+            envelopeLabel: 'For Kavya — Tap the wax seal to open',
+            salutation: 'Dearest Kavya,',
+            body: 'Your real handwritten birthday letter belongs right here.\n\nOpen the Admin Panel whenever you are ready to write your own words from the heart.',
+            signOff: 'Forever yours,',
+            stampText: 'SPECIAL DELIVERY',
+            postmarkDate: 'BIRTHDAY EDITION',
+            photo: null,
+            bgPhoto: null
+          },
+          surpriseScreen: {
+            heading: 'One Last Surprise 💗',
+            message: 'One last thing, bhondu…\n\nI hope this little corner of the internet makes you smile, because you deserve all the happiness in the world. 💗',
+            closingNote: 'Happy Birthday, Kavya 🎀',
+            showFloatingHearts: true,
+            bgPhoto: null
+          },
+          customSections: {}, // keyed by section.id for user-added sections
+          music: {
+            title: 'Our Birthday Song',
+            subtitle: 'Upload your own MP3 in Admin Panel',
+            audioDataUrl: null,
+            audioFileName: '',
+            coverPhoto: null
+          },
+          stickerLibrary: [], // User uploads PNG/SVG/WebP/GIF stickers; ZERO auto-added!
+          stickerPlacements: {
+            password: [],
+            welcome: [],
+            message: [],
+            memories: [],
+            reasons: [],
+            letter: [],
+            surprise: []
+          }
+        };
+      }
+
+      /* =====================================================================
+         4. APPLICATION STATE
+         ===================================================================== */
+      const appState = {
+        published: createDefaultSiteContent(),
+        draft: createDefaultSiteContent(),
+        auth: {
+          siteSalt: 'kavya_salt_2026',
+          sitePasswordHash: '', // initialized to sha256('kavya' + salt)
+          adminSalt: 'kavya_admin_salt_2026',
+          adminUser: 'admin',
+          adminPasswordHash: '' // initialized to sha256('kavya-admin' + salt)
+        },
+        cloud: {
+          supabaseUrl: '',
+          supabaseAnonKey: '',
+          apiBaseUrl: ''
+        },
+        lastSavedAt: null,
+        lastPublishedAt: null,
+        hasUnpublishedChanges: false,
+        storageMode: 'checking',
+        idbWorking: false,
+        // Runtime UI state
+        mode: 'visitor_locked', // visitor_locked | visitor_unlocked | admin_login | admin_panel | preview_draft
+        activeSection: 'welcome',
+        carouselIndex: 0,
+        letterOpened: false,
+        adminTab: 'overview',
+        stickerTargetScreen: 'welcome',
+        selectedStickerPlacementId: null,
+        playerCollapsed: false,
+        mobileNavOpen: false
+      };
+
+      /* =====================================================================
+         5. TOAST & CUSTOM CONFIRM MODAL
+         ===================================================================== */
+      function showToast(message, type = 'pink') {
+        const container = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        const colors = {
+          pink: 'bg-white border-pink-200 text-rose-700',
+          success: 'bg-emerald-50 border-emerald-200 text-emerald-800',
+          error: 'bg-rose-50 border-rose-300 text-rose-800'
+        };
+        el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-lg text-sm font-medium flex items-center gap-2.5 fade-in-view ${colors[type] || colors.pink}`;
+        el.innerHTML = `<i data-lucide="${type === 'error' ? 'alert-circle' : type === 'success' ? 'check-circle-2' : 'sparkles'}" class="w-4 h-4 shrink-0"></i><span>${escapeHtml(message)}</span>`;
+        container.appendChild(el);
+        refreshIcons();
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(-6px)';
+          el.style.transition = 'all 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 3200);
+      }
+
+      let confirmResolve = null;
+      function showConfirm(title, body) {
+        return new Promise((resolve) => {
+          confirmResolve = resolve;
+          document.getElementById('confirm-title').textContent = title;
+          document.getElementById('confirm-body').textContent = body;
+          document.getElementById('confirm-modal').classList.remove('hidden');
+        });
+      }
+      document.getElementById('confirm-cancel').addEventListener('click', () => {
+        document.getElementById('confirm-modal').classList.add('hidden');
+        if (confirmResolve) confirmResolve(false);
+      });
+      document.getElementById('confirm-ok').addEventListener('click', () => {
+        document.getElementById('confirm-modal').classList.add('hidden');
+        if (confirmResolve) confirmResolve(true);
+      });
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function refreshIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      function activeData() {
+        return (appState.mode === 'preview_draft' || appState.mode === 'admin_panel')
+          ? appState.draft
+          : appState.published;
+      }
+
+      /* =====================================================================
+         6. THEME & FLOATING HEARTS
+         ===================================================================== */
+      function applyTheme(theme) {
+        const root = document.documentElement;
+        root.style.setProperty('--color-pink', theme.pink || '#f4a5bc');
+        root.style.setProperty('--color-pink-deep', theme.pinkDeep || '#d96b8e');
+        root.style.setProperty('--color-lavender', theme.lavender || '#d9c8f5');
+        root.style.setProperty('--color-cream', theme.cream || '#fff9f5');
+        root.style.setProperty('--color-peach', theme.peach || '#ffe3d3');
+        root.style.setProperty('--color-surface', theme.surface || '#ffffff');
+        root.style.setProperty('--color-ink', theme.ink || '#4a3540');
+        root.style.setProperty('--font-heading', theme.headingFont || "'Dancing Script', cursive");
+        root.style.setProperty('--font-body', theme.bodyFont || "'Quicksand', 'Inter', sans-serif");
+
+        const heartsLayer = document.getElementById('floating-hearts-layer');
+        const showHearts = theme.floatingHearts && appState.mode !== 'admin_panel';
+        if (showHearts) {
+          if (!heartsLayer.children.length) {
+            const symbols = ['💗', '🎀', '✨', '🌸', '💕'];
+            let html = '';
+            for (let i = 0; i < 14; i++) {
+              const left = (i * 7.2 + (i % 3) * 2.5) % 96;
+              const dur = 12 + (i % 6) * 2.5;
+              const delay = (i % 7) * 1.9;
+              const size = 13 + (i % 4) * 4;
+              html += `<span class="floating-heart" style="left:${left}%;font-size:${size}px;animation-duration:${dur}s;animation-delay:-${delay}s;">${symbols[i % symbols.length]}</span>`;
+            }
+            heartsLayer.innerHTML = html;
+          }
+          heartsLayer.classList.remove('hidden');
+        } else {
+          heartsLayer.classList.add('hidden');
+        }
+      }
+
+      function triggerConfetti() {
+        if (typeof window.confetti !== 'function') return;
+        const colors = ['#f4a5bc', '#d9c8f5', '#ffe3d3', '#ffffff', '#f9a8d4'];
+        window.confetti({ particleCount: 70, spread: 75, origin: { y: 0.6 }, colors });
+        setTimeout(() => {
+          window.confetti({ particleCount: 45, angle: 60, spread: 55, origin: { x: 0 }, colors });
+          window.confetti({ particleCount: 45, angle: 120, spread: 55, origin: { x: 1 }, colors });
+        }, 280);
+      }
+
+      /* =====================================================================
+         7. PERSISTENT MUSIC PLAYER
+         ===================================================================== */
+      const audioEl = document.getElementById('bg-audio-el');
+      let currentAudioSrcLoaded = null;
+
+      function formatTime(sec) {
+        if (!isFinite(sec) || sec < 0) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${s < 10 ? '0' : ''}${s}`;
+      }
+
+      function syncMusicPlayer() {
+        const data = activeData();
+        const dock = document.getElementById('music-player-dock');
+        const pill = document.getElementById('music-player-pill');
+        const shouldShow = appState.mode === 'visitor_unlocked' || appState.mode === 'preview_draft';
+
+        if (!shouldShow) {
+          dock.classList.add('hidden');
+          pill.classList.add('hidden');
+          return;
+        }
+
+        if (appState.playerCollapsed) {
+          dock.classList.add('hidden');
+          pill.classList.remove('hidden');
+          document.getElementById('player-pill-label').textContent = data.music.title || 'Music';
+        } else {
+          dock.classList.remove('hidden');
+          pill.classList.add('hidden');
+        }
+
+        const rawAudioRef = data.music.audioUrl || data.music.audioDataUrl || '';
+        const resolvedAudioSrc = resolveMediaUrl(rawAudioRef);
+        const resolvedCoverSrc = resolveMediaUrl(data.music.coverPhoto);
+
+        document.getElementById('player-title').textContent = data.music.title || 'Our Birthday Song';
+        document.getElementById('player-subtitle').textContent = resolvedAudioSrc
+          ? (data.music.subtitle || data.music.audioFileName || 'Ready to play')
+          : 'Upload an MP3 in Admin Panel';
+
+        const coverWrap = document.getElementById('player-cover-wrap');
+        if (resolvedCoverSrc) {
+          coverWrap.innerHTML = `<img src="${resolvedCoverSrc}" alt="Cover" class="w-full h-full object-cover" />`;
+        } else {
+          coverWrap.innerHTML = `<i data-lucide="music-2" class="w-5 h-5 text-pink-400"></i>`;
+        }
+
+        if (resolvedAudioSrc !== currentAudioSrcLoaded) {
+          const wasPlaying = !audioEl.paused;
+          currentAudioSrcLoaded = resolvedAudioSrc;
+          if (resolvedAudioSrc) {
+            audioEl.src = resolvedAudioSrc;
+            audioEl.load();
+            if (wasPlaying) audioEl.play().catch(() => {});
+          } else {
+            audioEl.pause();
+            audioEl.removeAttribute('src');
+            audioEl.load();
+          }
+        }
+        updatePlayButtonUI();
+        refreshIcons();
+      }
+
+      function updatePlayButtonUI() {
+        const isPlaying = !audioEl.paused && !!audioEl.src;
+        const icon = document.getElementById('player-play-icon');
+        const label = document.getElementById('player-play-label');
+        if (icon) icon.setAttribute('data-lucide', isPlaying ? 'pause' : 'play');
+        if (label) label.textContent = isPlaying ? 'Pause' : 'Play';
+        refreshIcons();
+      }
+
+      document.getElementById('player-play-btn').addEventListener('click', () => {
+        if (!currentAudioSrcLoaded) {
+          showToast('Upload an MP3 song in the Admin Panel first 🎵', 'pink');
+          return;
+        }
+        if (audioEl.paused) {
+          audioEl.play().then(updatePlayButtonUI).catch(() => {
+            showToast('Unable to play this audio file.', 'error');
+          });
+        } else {
+          audioEl.pause();
+          updatePlayButtonUI();
+        }
+      });
+
+      document.getElementById('player-volume').addEventListener('input', (e) => {
+        audioEl.volume = parseFloat(e.target.value);
+        audioEl.muted = audioEl.volume === 0;
+        document.getElementById('player-vol-icon').setAttribute('data-lucide', audioEl.muted ? 'volume-x' : 'volume-2');
+        refreshIcons();
+      });
+
+      document.getElementById('player-mute-btn').addEventListener('click', () => {
+        audioEl.muted = !audioEl.muted;
+        document.getElementById('player-vol-icon').setAttribute('data-lucide', audioEl.muted ? 'volume-x' : 'volume-2');
+        refreshIcons();
+      });
+
+      document.getElementById('player-progress').addEventListener('input', (e) => {
+        if (audioEl.duration && isFinite(audioEl.duration)) {
+          audioEl.currentTime = (parseFloat(e.target.value) / 100) * audioEl.duration;
+        }
+      });
+
+      audioEl.addEventListener('timeupdate', () => {
+        const cur = audioEl.currentTime || 0;
+        const dur = audioEl.duration || 0;
+        document.getElementById('player-current-time').textContent = formatTime(cur);
+        document.getElementById('player-duration').textContent = formatTime(dur);
+        if (dur > 0) {
+          document.getElementById('player-progress').value = (cur / dur) * 100;
+        }
+      });
+      audioEl.addEventListener('ended', updatePlayButtonUI);
+      audioEl.addEventListener('loadedmetadata', () => {
+        document.getElementById('player-duration').textContent = formatTime(audioEl.duration);
+      });
+
+      document.getElementById('player-collapse-btn').addEventListener('click', () => {
+        appState.playerCollapsed = true;
+        syncMusicPlayer();
+      });
+      document.getElementById('music-player-pill').addEventListener('click', () => {
+        appState.playerCollapsed = false;
+        syncMusicPlayer();
+      });
+
+      /* =====================================================================
+         8. PHOTO CROP & RESIZE MODAL
+         ===================================================================== */
+      const cropState = {
+        img: null,
+        zoom: 1,
+        offsetX: 0,
+        offsetY: 0,
+        dragging: false,
+        lastX: 0,
+        lastY: 0,
+        aspect: 'free',
+        maxWidth: 1200,
+        onSave: null
+      };
+
+      const cropCanvas = document.getElementById('crop-canvas');
+      const cropCtx = cropCanvas.getContext('2d');
+
+      function openCropModal(dataUrl, onSave) {
+        const img = new Image();
+        img.onload = () => {
+          cropState.img = img;
+          cropState.zoom = 1;
+          cropState.offsetX = 0;
+          cropState.offsetY = 0;
+          cropState.aspect = 'free';
+          cropState.onSave = onSave;
+          document.getElementById('crop-zoom').value = '1';
+          document.getElementById('crop-zoom-val').textContent = '100%';
+          document.getElementById('crop-aspect').value = 'free';
+          document.getElementById('crop-modal').classList.remove('hidden');
+          drawCropCanvas();
+          refreshIcons();
+        };
+        img.onerror = () => showToast('Could not load that image.', 'error');
+        img.src = dataUrl;
+      }
+
+      function drawCropCanvas() {
+        const img = cropState.img;
+        if (!img) return;
+        let cw = 480, ch = 320;
+        if (cropState.aspect === 'free') {
+          const ratio = img.width / img.height;
+          if (ratio > cw / ch) {
+            ch = Math.round(cw / ratio);
+          } else {
+            cw = Math.round(ch * ratio);
+          }
+        } else {
+          const r = parseFloat(cropState.aspect);
+          if (r >= 1) {
+            cw = 440;
+            ch = Math.round(440 / r);
+          } else {
+            ch = 320;
+            cw = Math.round(320 * r);
+          }
+        }
+        cropCanvas.width = cw;
+        cropCanvas.height = ch;
+
+        cropCtx.clearRect(0, 0, cw, ch);
+        cropCtx.fillStyle = '#fff5f8';
+        cropCtx.fillRect(0, 0, cw, ch);
+
+        const baseScale = Math.max(cw / img.width, ch / img.height);
+        const scale = baseScale * cropState.zoom;
+        const drawW = img.width * scale;
+        const drawH = img.height * scale;
+        const x = (cw - drawW) / 2 + cropState.offsetX;
+        const y = (ch - drawH) / 2 + cropState.offsetY;
+        cropCtx.drawImage(img, x, y, drawW, drawH);
+      }
+
+      cropCanvas.addEventListener('pointerdown', (e) => {
+        cropState.dragging = true;
+        cropState.lastX = e.clientX;
+        cropState.lastY = e.clientY;
+        cropCanvas.setPointerCapture(e.pointerId);
+      });
+      cropCanvas.addEventListener('pointermove', (e) => {
+        if (!cropState.dragging) return;
+        cropState.offsetX += e.clientX - cropState.lastX;
+        cropState.offsetY += e.clientY - cropState.lastY;
+        cropState.lastX = e.clientX;
+        cropState.lastY = e.clientY;
+        drawCropCanvas();
+      });
+      cropCanvas.addEventListener('pointerup', () => { cropState.dragging = false; });
+
+      document.getElementById('crop-zoom').addEventListener('input', (e) => {
+        cropState.zoom = parseFloat(e.target.value);
+        document.getElementById('crop-zoom-val').textContent = Math.round(cropState.zoom * 100) + '%';
+        drawCropCanvas();
+      });
+      document.getElementById('crop-aspect').addEventListener('change', (e) => {
+        cropState.aspect = e.target.value;
+        cropState.offsetX = 0;
+        cropState.offsetY = 0;
+        drawCropCanvas();
+      });
+      document.getElementById('crop-width').addEventListener('change', (e) => {
+        cropState.maxWidth = parseInt(e.target.value, 10) || 1200;
+      });
+      document.getElementById('crop-close-btn').addEventListener('click', () => document.getElementById('crop-modal').classList.add('hidden'));
+      document.getElementById('crop-cancel-btn').addEventListener('click', () => document.getElementById('crop-modal').classList.add('hidden'));
+      document.getElementById('crop-apply-btn').addEventListener('click', () => {
+        if (!cropState.img) return;
+        const outCanvas = document.createElement('canvas');
+        const ratio = cropCanvas.height / cropCanvas.width;
+        const outW = Math.min(cropState.maxWidth, 1600);
+        const outH = Math.round(outW * ratio);
+        outCanvas.width = outW;
+        outCanvas.height = outH;
+        const octx = outCanvas.getContext('2d');
+        const scaleFactor = outW / cropCanvas.width;
+        const baseScale = Math.max(cropCanvas.width / cropState.img.width, cropCanvas.height / cropState.img.height);
+        const scale = baseScale * cropState.zoom * scaleFactor;
+        const drawW = cropState.img.width * scale;
+        const drawH = cropState.img.height * scale;
+        const x = (outW - drawW) / 2 + cropState.offsetX * scaleFactor;
+        const y = (outH - drawH) / 2 + cropState.offsetY * scaleFactor;
+        octx.fillStyle = '#ffffff';
+        octx.fillRect(0, 0, outW, outH);
+        octx.drawImage(cropState.img, x, y, drawW, drawH);
+        const resultUrl = outCanvas.toDataURL('image/jpeg', 0.88);
+        document.getElementById('crop-modal').classList.add('hidden');
+        if (cropState.onSave) cropState.onSave(resultUrl);
+      });
+
+      document.getElementById('lightbox-close').addEventListener('click', () => {
+        document.getElementById('lightbox-modal').classList.add('hidden');
+      });
+      document.getElementById('lightbox-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'lightbox-modal') e.target.classList.add('hidden');
+      });
+
+      /* =====================================================================
+         9. FILE READER HELPERS (JPG, JPEG, PNG, WebP, SVG, GIF, MP3)
+         ===================================================================== */
+      function readFileAsDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(new Error('Failed to read file'));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function validatePhotoFile(file) {
+        const ok = /\.(jpe?g|png|webp)$/i.test(file.name) || ['image/jpeg', 'image/png', 'image/webp'].includes(file.type);
+        if (!ok) {
+          showToast('Please upload JPG, JPEG, PNG, or WebP photos.', 'error');
+          return false;
+        }
+        return true;
+      }
+
+      function validateStickerFile(file) {
+        const ok = /\.(png|svg|webp|gif)$/i.test(file.name) || ['image/png', 'image/svg+xml', 'image/webp', 'image/gif'].includes(file.type);
+        if (!ok) {
+          showToast('Stickers must be PNG, SVG, WebP, or GIF.', 'error');
+          return false;
+        }
+        return true;
+      }
+
+      /* =====================================================================
+         10. STICKER OVERLAY RENDERER
+         ===================================================================== */
+      function renderStickerOverlay(screenId, data, editable = false) {
+        const placements = (data.stickerPlacements && data.stickerPlacements[screenId]) || [];
+        if (!placements.length) return '';
+        const libMap = {};
+        (data.stickerLibrary || []).forEach(s => { libMap[s.id] = s; });
+
+        const itemsHtml = placements.map(p => {
+          const asset = libMap[p.stickerId];
+          if (!asset) return '';
+          const animClass = p.animation && p.animation !== 'static' ? `anim-${p.animation}` : '';
+          const selectedClass = editable && appState.selectedStickerPlacementId === p.id ? 'selected' : '';
+          return `
+            <div class="placed-sticker ${editable ? 'editable' : ''} ${selectedClass}"
+                 data-placement-id="${p.id}"
+                 style="left:${p.x}%; top:${p.y}%; width:${p.size}px; opacity:${p.opacity}; transform:translate(-50%,-50%) rotate(${p.rotation}deg);">
+              <img src="${resolveMediaUrl(asset.url || asset.dataUrl)}" alt="${escapeHtml(asset.name)}" draggable="false"
+                   class="w-full h-auto block pointer-events-none ${animClass}" />
+            </div>
+          `;
+        }).join('');
+
+        return `<div class="sticker-layer" data-sticker-screen="${screenId}">${itemsHtml}</div>`;
+      }
+
+      /* =====================================================================
+         11. SAVE, CLOUD SYNC & PUBLISH PERSISTENCE
+         ===================================================================== */
+      function deepMergeSiteContent(savedObj) {
+        const base = createDefaultSiteContent();
+        if (!savedObj || typeof savedObj !== 'object') return base;
+        return {
+          ...base,
+          ...savedObj,
+          theme: { ...base.theme, ...(savedObj.theme || {}) },
+          passwordScreen: { ...base.passwordScreen, ...(savedObj.passwordScreen || {}) },
+          welcomeScreen: { ...base.welcomeScreen, ...(savedObj.welcomeScreen || {}) },
+          messageScreen: { ...base.messageScreen, ...(savedObj.messageScreen || {}) },
+          memoriesScreen: { ...base.memoriesScreen, ...(savedObj.memoriesScreen || {}) },
+          reasonsScreen: { ...base.reasonsScreen, ...(savedObj.reasonsScreen || {}) },
+          letterScreen: { ...base.letterScreen, ...(savedObj.letterScreen || {}) },
+          surpriseScreen: { ...base.surpriseScreen, ...(savedObj.surpriseScreen || {}) },
+          music: { ...base.music, ...(savedObj.music || {}) },
+          stickerPlacements: { ...base.stickerPlacements, ...(savedObj.stickerPlacements || {}) },
+          customSections: { ...base.customSections, ...(savedObj.customSections || {}) },
+          sections: Array.isArray(savedObj.sections) && savedObj.sections.length ? savedObj.sections : base.sections,
+          stickerLibrary: Array.isArray(savedObj.stickerLibrary) ? savedObj.stickerLibrary : base.stickerLibrary
+        };
+      }
+
+      function buildLockscreenPayload(content) {
+        return {
+          projectName: content.projectName,
+          theme: content.theme,
+          passwordScreen: content.passwordScreen,
+          stickerLibrary: content.stickerLibrary,
+          stickerPlacements: { password: (content.stickerPlacements && content.stickerPlacements.password) || [] }
+        };
+      }
+
+      let saveDebounceTimer = null;
+      function scheduleAutoSave() {
+        appState.hasUnpublishedChanges = true;
+        clearTimeout(saveDebounceTimer);
+        saveDebounceTimer = setTimeout(() => { saveAllToStorage({ silent: true }); }, 450);
+      }
+
+      async function syncStateToRemote(isPublish = false) {
+        // 1. Direct Supabase Postgres sync
+        if (hasSupabaseCloud()) {
+          try {
+            const base = appState.cloud.supabaseUrl.replace(/\/$/, '');
+            const row = {
+              id: 'main',
+              site_password_hash: appState.auth.sitePasswordHash,
+              draft_json: appState.draft,
+              updated_at: appState.lastSavedAt
+            };
+            if (isPublish) {
+              row.published_json = appState.published;
+              row.lockscreen_json = buildLockscreenPayload(appState.published);
+              row.published_at = appState.lastPublishedAt;
+            }
+            const res = await fetch(`${base}/rest/v1/site_config?on_conflict=id`, {
+              method: 'POST',
+              headers: {
+                'apikey': appState.cloud.supabaseAnonKey,
+                'Authorization': `Bearer ${appState.cloud.supabaseAnonKey}`,
+                'Content-Type': 'application/json',
+                'Prefer': 'resolution=merge-duplicates,return=minimal'
+              },
+              body: JSON.stringify(row)
+            });
+            if (res.ok) {
+              appState.storageMode = 'supabase';
+              return true;
+            } else {
+              const errTxt = await res.text().catch(() => res.statusText);
+              showToast('Supabase sync error (' + res.status + '): check RLS policies / schema.sql', 'error');
+              console.warn('Supabase DB sync error:', res.status, errTxt);
+            }
+          } catch (err) {
+            console.warn('Supabase DB sync failed:', err);
+          }
+        }
+
+        // 2. Hosted Express Backend sync
+        if (backendApiAvailable) {
+          try {
+            const res = await fetch(isPublish ? '/api/admin/publish' : '/api/admin/draft', {
+              method: isPublish ? 'POST' : 'PUT',
+              credentials: 'same-origin',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ draft: appState.draft, publish: isPublish })
+            });
+            if (res.ok) {
+              appState.storageMode = 'server';
+              return true;
+            }
+          } catch (err) {
+            console.warn('Server DB sync failed:', err);
+          }
+        }
+        return false;
+      }
+
+      async function saveAllToStorage(opts = {}) {
+        appState.lastSavedAt = new Date().toISOString();
+        if (!opts.isPublish) appState.hasUnpublishedChanges = true;
+        const payload = {
+          published: appState.published,
+          draft: appState.draft,
+          auth: appState.auth,
+          cloud: appState.cloud,
+          lastSavedAt: appState.lastSavedAt,
+          lastPublishedAt: appState.lastPublishedAt,
+          hasUnpublishedChanges: appState.hasUnpublishedChanges
+        };
+        const idbOk = await dbSet('kavya_app_state_v1', payload, STORE_NAME);
+        appState.idbWorking = idbOk;
+        try {
+          localStorage.setItem('kavya_cloud_cfg_v1', JSON.stringify(appState.cloud));
+        } catch {}
+        const remoteOk = await syncStateToRemote(!!opts.isPublish);
+        if (!remoteOk) {
+          appState.storageMode = idbOk ? 'indexeddb' : 'session_only';
+        }
+      }
+
+      async function publishDraft() {
+        appState.published = JSON.parse(JSON.stringify(appState.draft));
+        appState.lastPublishedAt = new Date().toISOString();
+        appState.hasUnpublishedChanges = false;
+        await saveAllToStorage({ isPublish: true });
+        showToast('Published! All photos, backgrounds, text, stickers & music are now live for Kavya 🎀', 'success');
+        render();
+      }
+
+      async function loadFromStorage() {
+        // 1. Hydrate all persistent local binary blobs first so idb:// URLs resolve immediately
+        await hydrateAllLocalBlobs();
+        await detectBackendApi();
+
+        // 2. Load local IndexedDB state (preserving existing uploaded content)
+        const saved = await dbGet('kavya_app_state_v1', STORE_NAME);
+        if (saved) {
+          if (saved.published) appState.published = deepMergeSiteContent(saved.published);
+          if (saved.draft) appState.draft = deepMergeSiteContent(saved.draft);
+          if (saved.auth) appState.auth = Object.assign(appState.auth, saved.auth);
+          if (saved.cloud) appState.cloud = Object.assign(appState.cloud, saved.cloud);
+          appState.lastSavedAt = saved.lastSavedAt || null;
+          appState.lastPublishedAt = saved.lastPublishedAt || null;
+          appState.hasUnpublishedChanges = !!saved.hasUnpublishedChanges;
+        }
+        try {
+          const savedCloud = JSON.parse(localStorage.getItem('kavya_cloud_cfg_v1') || 'null');
+          if (savedCloud && savedCloud.supabaseUrl && !appState.cloud.supabaseUrl) {
+            appState.cloud = Object.assign(appState.cloud, savedCloud);
+          }
+        } catch {}
+
+        // 3. Load latest persisted state from Supabase Cloud if configured
+        if (hasSupabaseCloud()) {
+          try {
+            const base = appState.cloud.supabaseUrl.replace(/\/$/, '');
+            const res = await fetch(`${base}/rest/v1/site_config?id=eq.main&select=draft_json,published_json,lockscreen_json,updated_at,published_at`, {
+              headers: {
+                'apikey': appState.cloud.supabaseAnonKey,
+                'Authorization': `Bearer ${appState.cloud.supabaseAnonKey}`
+              }
+            });
+            if (res.ok) {
+              const rows = await res.json();
+              if (rows && rows[0]) {
+                if (rows[0].draft_json && Object.keys(rows[0].draft_json).length) {
+                  appState.draft = deepMergeSiteContent(rows[0].draft_json);
+                }
+                if (rows[0].published_json && Object.keys(rows[0].published_json).length) {
+                  appState.published = deepMergeSiteContent(rows[0].published_json);
+                }
+                if (rows[0].updated_at) appState.lastSavedAt = rows[0].updated_at;
+                if (rows[0].published_at) appState.lastPublishedAt = rows[0].published_at;
+                appState.storageMode = 'supabase';
+              }
+            }
+          } catch (err) {
+            console.warn('Supabase initial load fallback:', err);
+          }
+        } else if (backendApiAvailable) {
+          // 4. Load public lockscreen (Password Entry Background + theme) from Express server
+          try {
+            const lsRes = await fetch('/api/site/lockscreen', { credentials: 'same-origin' });
+            if (lsRes.ok) {
+              const ls = await lsRes.json();
+              if (ls && ls.lockscreen) {
+                appState.published = deepMergeSiteContent({ ...appState.published, ...ls.lockscreen });
+              }
+              appState.storageMode = 'server';
+            }
+          } catch {}
+          // If admin cookie active, also load admin draft state
+          try {
+            const admRes = await fetch('/api/admin/state', { credentials: 'same-origin' });
+            if (admRes.ok) {
+              const st = await admRes.json();
+              if (st.draft) appState.draft = deepMergeSiteContent(st.draft);
+              if (st.published) appState.published = deepMergeSiteContent(st.published);
+              if (st.lastSavedAt) appState.lastSavedAt = st.lastSavedAt;
+              if (st.lastPublishedAt) appState.lastPublishedAt = st.lastPublishedAt;
+            }
+          } catch {}
+        }
+
+        if (!appState.auth.sitePasswordHash) {
+          appState.auth.sitePasswordHash = await sha256Hex('kavya' + appState.auth.siteSalt);
+        }
+        if (!appState.auth.adminPasswordHash) {
+          appState.auth.adminPasswordHash = await sha256Hex('kavya-admin' + appState.auth.adminSalt);
+        }
+
+        // Restore Admin Panel tab cleanly on refresh if user was signed in during this browser session
+        try {
+          if (sessionStorage.getItem('kavya_admin_session') === '1') {
+            appState.mode = 'admin_panel';
+            const lastTab = sessionStorage.getItem('kavya_admin_tab');
+            if (lastTab) appState.adminTab = lastTab;
+          }
+        } catch {}
+      }
+
+      /* =====================================================================
+         12. VISITOR VIEWS (Password Entry + 6 Sections + Custom Sections)
+         ===================================================================== */
+      function renderPasswordScreen(data) {
+        const ps = data.passwordScreen;
+        const psBgUrl = resolveMediaUrl(ps.bgPhoto);
+        const bgStyle = psBgUrl
+          ? `background-image: linear-gradient(rgba(255,249,245,${ps.bgOverlayOpacity ?? 0.28}), rgba(255,249,245,${ps.bgOverlayOpacity ?? 0.28})), url("${psBgUrl}"); background-size:cover; background-position:center; background-repeat:no-repeat;`
+          : '';
+        return `
+          <section class="relative min-h-screen flex items-center justify-center p-4 sm:p-8 overflow-hidden" style="${bgStyle}">
+            ${renderStickerOverlay('password', data, false)}
+            <div class="relative z-30 max-w-md w-full paper-card rounded-[2rem] p-7 sm:p-10 text-center fade-in-view backdrop-blur-md bg-white/88">
+              <div class="washi-tape"></div>
+              <div class="inline-flex items-center justify-center w-16 h-16 rounded-full mb-4 shadow-inner anim-float" style="background:linear-gradient(135deg, var(--color-pink), var(--color-lavender));">
+                <span class="text-3xl">🎀</span>
+              </div>
+              <h1 class="font-heading text-4xl sm:text-5xl leading-tight mb-3" style="color:var(--color-ink);">
+                ${escapeHtml(ps.welcomeMessage)}
+              </h1>
+              <p class="text-sm mb-6" style="color:var(--color-ink-soft);">${escapeHtml(ps.subtitle)}</p>
+
+              <form id="visitor-password-form" class="space-y-3.5">
+                <div class="relative">
+                  <input id="visitor-password-input" type="password" autocomplete="off" placeholder="Enter secret password…"
+                         class="w-full px-5 py-3.5 rounded-2xl border-2 border-pink-200/80 bg-pink-50/30 text-center text-base font-medium focus:outline-none focus:border-pink-400 transition" />
+                </div>
+                ${ps.hint ? `<p class="text-xs italic" style="color:var(--color-ink-soft);">Hint: ${escapeHtml(ps.hint)}</p>` : ''}
+                <p id="visitor-password-error" class="hidden text-xs font-semibold text-rose-500"></p>
+                <button type="submit" class="w-full py-3.5 px-6 rounded-2xl font-semibold text-white shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:scale-95 transition flex items-center justify-center gap-2"
+                        style="background:linear-gradient(135deg, var(--color-pink-deep), #c084fc);">
+                  <span>${escapeHtml(ps.buttonLabel || 'Enter ✨')}</span>
+                </button>
+              </form>
+
+              <div class="mt-7 pt-5 border-t border-pink-100 flex flex-col items-center gap-2 text-xs" style="color:var(--color-ink-soft);">
+                <p class="opacity-80">Preview password: <code class="px-1.5 py-0.5 rounded bg-pink-50 text-rose-600 font-semibold">kavya</code> (changeable in Admin)</p>
+                <button id="open-admin-from-lock" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-pink-50 font-semibold transition" style="color:var(--color-pink-deep);">
+                  <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                  <span>Creator Admin Panel</span>
+                </button>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderVisitorNavbar(data) {
+        const enabledSections = data.sections.filter(s => s.enabled);
+        const navItems = enabledSections.map(s => {
+          const active = appState.activeSection === s.id;
+          return `
+            <button data-nav-section="${s.id}"
+                    class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition whitespace-nowrap ${active ? 'text-white shadow-sm' : 'hover:bg-pink-50'}"
+                    style="${active ? 'background:linear-gradient(135deg, var(--color-pink-deep), #c084fc);' : 'color:var(--color-ink);'}">
+              ${escapeHtml(s.title)}
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 border-b border-pink-100/80 ${appState.mode === 'preview_draft' ? 'mt-10' : ''}">
+            <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+              <button data-nav-section="${enabledSections[0]?.id || 'welcome'}" class="font-heading text-2xl sm:text-3xl truncate" style="color:var(--color-pink-deep);">
+                For Kavya 🎀
+              </button>
+              <nav class="hidden md:flex items-center gap-1 overflow-x-auto">${navItems}</nav>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button id="nav-admin-btn" title="Admin Panel" class="p-2 rounded-full hover:bg-pink-50 transition" style="color:var(--color-ink-soft);">
+                  <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                </button>
+                <button id="nav-lock-btn" title="Lock Website" class="p-2 rounded-full hover:bg-pink-50 transition" style="color:var(--color-ink-soft);">
+                  <i data-lucide="lock" class="w-4 h-4"></i>
+                </button>
+                <button id="mobile-menu-toggle" class="md:hidden p-2 rounded-full hover:bg-pink-50" style="color:var(--color-ink);">
+                  <i data-lucide="${appState.mobileNavOpen ? 'x' : 'menu'}" class="w-5 h-5"></i>
+                </button>
+              </div>
+            </div>
+            ${appState.mobileNavOpen ? `
+              <div class="md:hidden px-4 pb-3 pt-1 flex flex-wrap gap-1.5 border-t border-pink-100 bg-white/95">
+                ${navItems}
+              </div>
+            ` : ''}
+          </header>
+        `;
+      }
+
+      function renderNextButton(data, currentId) {
+        const enabled = data.sections.filter(s => s.enabled);
+        const idx = enabled.findIndex(s => s.id === currentId);
+        if (idx === -1 || idx >= enabled.length - 1) return '';
+        const next = enabled[idx + 1];
+        return `
+          <div class="mt-10 text-center">
+            <button data-nav-section="${next.id}" class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white shadow-md hover:shadow-lg hover:-translate-y-0.5 transition"
+                    style="background:linear-gradient(135deg, var(--color-pink-deep), #c084fc);">
+              <span>Continue to ${escapeHtml(next.title)}</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        `;
+      }
+
+      function renderWelcomeSection(data) {
+        const w = data.welcomeScreen;
+        const wBgUrl = resolveMediaUrl(w.bgPhoto);
+        const wPhotoUrl = resolveMediaUrl(w.photo);
+        const bgStyle = wBgUrl
+          ? `background-image:linear-gradient(rgba(255,249,245,0.34), rgba(255,249,245,0.44)), url("${wBgUrl}"); background-size:cover; background-position:center; background-repeat:no-repeat;`
+          : '';
+        return `
+          <section class="relative min-h-[82vh] flex items-center justify-center px-4 py-12 sm:py-16 overflow-hidden" style="${bgStyle}">
+            ${renderStickerOverlay('welcome', data, false)}
+            <div class="relative z-30 max-w-3xl w-full text-center fade-in-view">
+              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 border border-pink-200 text-xs font-semibold mb-5 shadow-sm" style="color:var(--color-pink-deep);">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span>${escapeHtml(data.projectName)}</span>
+              </div>
+              <h1 class="font-heading text-5xl sm:text-7xl leading-tight mb-4 drop-shadow-sm" style="color:var(--color-pink-deep);">
+                ${escapeHtml(w.heading)}
+              </h1>
+              <p class="text-base sm:text-lg max-w-xl mx-auto mb-8" style="color:var(--color-ink-soft);">
+                ${escapeHtml(w.subtitle)}
+              </p>
+
+              <div class="max-w-xs sm:max-w-sm mx-auto mb-8">
+                <div class="polaroid-frame relative" style="transform:rotate(-1.8deg);">
+                  <div class="washi-tape"></div>
+                  ${wPhotoUrl
+                    ? `<img src="${wPhotoUrl}" alt="Kavya" class="w-full aspect-[4/5] object-cover rounded" />`
+                    : `<div class="photo-placeholder w-full aspect-[4/5] rounded p-6">
+                         <i data-lucide="image-plus" class="w-9 h-9 text-pink-400 mb-2"></i>
+                         <p class="text-sm font-semibold">Personal Photo Placeholder</p>
+                         <p class="text-xs mt-1 opacity-80">Upload Kavya’s photo in Admin Panel</p>
+                       </div>`
+                  }
+                  <p class="font-heading text-2xl mt-3" style="color:var(--color-ink);">${escapeHtml(w.photoCaption)}</p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center gap-3">
+                <button id="welcome-confetti-btn" class="px-5 py-3 rounded-full bg-white border border-pink-200 text-sm font-semibold shadow-sm hover:bg-pink-50 transition inline-flex items-center gap-2" style="color:var(--color-pink-deep);">
+                  <i data-lucide="party-popper" class="w-4 h-4"></i>
+                  <span>Pop Confetti 🎉</span>
+                </button>
+                ${(() => {
+                  const enabled = data.sections.filter(s => s.enabled);
+                  const next = enabled[1];
+                  return next ? `
+                    <button data-nav-section="${next.id}" class="px-7 py-3 rounded-full text-sm font-semibold text-white shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition inline-flex items-center gap-2"
+                            style="background:linear-gradient(135deg, var(--color-pink-deep), #c084fc);">
+                      <span>${escapeHtml(w.buttonLabel || 'Continue 💗')}</span>
+                      <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                  ` : '';
+                })()}
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderMessageSection(data) {
+        const m = data.messageScreen;
+        const mBgUrl = resolveMediaUrl(m.bgPhoto);
+        const mPhotoUrl = resolveMediaUrl(m.photo);
+        const bgStyle = mBgUrl
+          ? `background-image:linear-gradient(rgba(255,249,245,0.36), rgba(255,249,245,0.46)), url("${mBgUrl}"); background-size:cover; background-position:center; background-repeat:no-repeat;`
+          : '';
+        return `
+          <section class="relative min-h-[78vh] px-4 py-12 sm:py-16 overflow-hidden" style="${bgStyle}">
+            ${renderStickerOverlay('message', data, false)}
+            <div class="relative z-30 max-w-4xl mx-auto fade-in-view">
+              <div class="text-center mb-10">
+                <h2 class="font-heading text-4xl sm:text-6xl mb-2" style="color:var(--color-pink-deep);">${escapeHtml(m.heading)}</h2>
+              </div>
+              <div class="paper-card rounded-[2rem] p-6 sm:p-10 relative grid grid-cols-1 md:grid-cols-5 gap-8 items-center">
+                <div class="washi-tape"></div>
+                <div class="md:col-span-3 space-y-4">
+                  <div class="text-base sm:text-lg leading-relaxed whitespace-pre-line" style="color:var(--color-ink);">
+                    ${escapeHtml(m.body)}
+                  </div>
+                </div>
+                <div class="md:col-span-2">
+                  <div class="polaroid-frame" style="transform:rotate(2deg);">
+                    ${mPhotoUrl
+                      ? `<img src="${mPhotoUrl}" alt="Personal memory" class="w-full aspect-[4/5] object-cover rounded" />`
+                      : `<div class="photo-placeholder w-full aspect-[4/5] rounded p-5">
+                           <i data-lucide="heart" class="w-8 h-8 text-pink-400 mb-2"></i>
+                           <p class="text-xs font-semibold">Personal Photo Slot</p>
+                           <p class="text-[11px] opacity-80 mt-1">Upload in Admin Panel</p>
+                         </div>`
+                    }
+                    ${m.photoCaption ? `<p class="font-heading text-xl text-center mt-2.5" style="color:var(--color-ink);">${escapeHtml(m.photoCaption)}</p>` : ''}
+                  </div>
+                </div>
+              </div>
+              ${renderNextButton(data, 'message')}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderMemoriesSection(data) {
+        const mem = data.memoriesScreen;
+        const memBgUrl = resolveMediaUrl(mem.bgPhoto);
+        const bgStyle = memBgUrl
+          ? `background-image:linear-gradient(rgba(255,249,245,0.38), rgba(255,249,245,0.48)), url("${memBgUrl}"); background-size:cover; background-position:center; background-repeat:no-repeat;`
+          : '';
+        const photos = mem.photos || [];
+        let galleryHtml = '';
+
+        if (!photos.length) {
+          galleryHtml = `
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
+              ${[1, 2, 3].map((n, i) => `
+                <div class="polaroid-frame" style="transform:rotate(${i === 0 ? -2 : i === 2 ? 2 : 0.5}deg);">
+                  <div class="photo-placeholder w-full aspect-[4/5] rounded p-5">
+                    <i data-lucide="camera" class="w-8 h-8 text-pink-400 mb-2"></i>
+                    <p class="text-sm font-semibold">Memory Slot #${n}</p>
+                    <p class="text-xs mt-1 opacity-80">Upload your own photos in Admin Panel</p>
+                  </div>
+                  <p class="font-heading text-xl text-center mt-3" style="color:var(--color-ink-soft);">Your caption here ✨</p>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else if (mem.layout === 'carousel') {
+          const idx = Math.max(0, Math.min(appState.carouselIndex, photos.length - 1));
+          const p = photos[idx];
+          galleryHtml = `
+            <div class="max-w-lg mx-auto text-center">
+              <div class="polaroid-frame relative">
+                <img src="${resolveMediaUrl(p.url || p.dataUrl)}" alt="${escapeHtml(p.caption)}" data-lightbox-src="${resolveMediaUrl(p.url || p.dataUrl)}" data-lightbox-cap="${escapeHtml(p.caption)}"
+                     class="w-full max-h-[460px] object-cover rounded cursor-zoom-in" />
+                <p class="font-heading text-2xl mt-3" style="color:var(--color-ink);">${escapeHtml(p.caption || '')}</p>
+              </div>
+              <div class="flex items-center justify-center gap-4 mt-5">
+                <button id="carousel-prev" class="w-10 h-10 rounded-full bg-white border border-pink-200 flex items-center justify-center hover:bg-pink-50 shadow-sm"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+                <span class="text-xs font-semibold" style="color:var(--color-ink-soft);">${idx + 1} / ${photos.length}</span>
+                <button id="carousel-next" class="w-10 h-10 rounded-full bg-white border border-pink-200 flex items-center justify-center hover:bg-pink-50 shadow-sm"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+              </div>
+            </div>
+          `;
+        } else if (mem.layout === 'masonry') {
+          galleryHtml = `
+            <div class="masonry-grid">
+              ${photos.map(p => `
+                <div class="masonry-item paper-card rounded-2xl overflow-hidden hover:-translate-y-1 transition">
+                  <img src="${resolveMediaUrl(p.url || p.dataUrl)}" alt="${escapeHtml(p.caption)}" data-lightbox-src="${resolveMediaUrl(p.url || p.dataUrl)}" data-lightbox-cap="${escapeHtml(p.caption)}"
+                       class="w-full h-auto block cursor-zoom-in" />
+                  ${p.caption ? `<p class="p-3.5 text-sm font-medium text-center" style="color:var(--color-ink);">${escapeHtml(p.caption)}</p>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else if (mem.layout === 'grid') {
+          galleryHtml = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${photos.map(p => `
+                <div class="paper-card rounded-2xl overflow-hidden group">
+                  <div class="overflow-hidden aspect-square">
+                    <img src="${resolveMediaUrl(p.url || p.dataUrl)}" alt="${escapeHtml(p.caption)}" data-lightbox-src="${resolveMediaUrl(p.url || p.dataUrl)}" data-lightbox-cap="${escapeHtml(p.caption)}"
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-500 cursor-zoom-in" />
+                  </div>
+                  ${p.caption ? `<p class="p-3.5 text-sm font-medium text-center" style="color:var(--color-ink);">${escapeHtml(p.caption)}</p>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else {
+          // Polaroid Scrapbook default
+          galleryHtml = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+              ${photos.map((p, i) => `
+                <div class="polaroid-frame relative" style="transform:rotate(${(i % 3 - 1) * 1.8}deg);">
+                  <div class="washi-tape"></div>
+                  <img src="${resolveMediaUrl(p.url || p.dataUrl)}" alt="${escapeHtml(p.caption)}" data-lightbox-src="${resolveMediaUrl(p.url || p.dataUrl)}" data-lightbox-cap="${escapeHtml(p.caption)}"
+                       class="w-full aspect-[4/5] object-cover rounded cursor-zoom-in" />
+                  <p class="font-heading text-2xl text-center mt-3" style="color:var(--color-ink);">${escapeHtml(p.caption || '')}</p>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+
+        return `
+          <section class="relative min-h-[78vh] px-4 py-12 sm:py-16 overflow-hidden" style="${bgStyle}">
+            ${renderStickerOverlay('memories', data, false)}
+            <div class="relative z-30 max-w-5xl mx-auto fade-in-view">
+              <div class="text-center mb-10">
+                <h2 class="font-heading text-4xl sm:text-6xl mb-2" style="color:var(--color-pink-deep);">${escapeHtml(mem.heading)}</h2>
+                <p class="text-sm sm:text-base max-w-xl mx-auto" style="color:var(--color-ink-soft);">${escapeHtml(mem.subtitle)}</p>
+              </div>
+              ${galleryHtml}
+              ${renderNextButton(data, 'memories')}
+            </div>
+          </section>
+        `;
+      }
+
+      const DECORATION_BADGES = {
+        ribbon: '🎀',
+        heart: '💗',
+        sparkle: '✨',
+        bow: '🩰',
+        flower: '🌸',
+        none: ''
+      };
+
+      function renderReasonsSection(data) {
+        const r = data.reasonsScreen;
+        const rBgUrl = resolveMediaUrl(r.bgPhoto);
+        const bgStyle = rBgUrl
+          ? `background-image:linear-gradient(rgba(255,249,245,0.38), rgba(255,249,245,0.48)), url("${rBgUrl}"); background-size:cover; background-position:center; background-repeat:no-repeat;`
+          : '';
+        const allCards = r.cards || [];
+        const visibleCards = r.displayCount > 0 ? allCards.slice(0, r.displayCount) : allCards;
+
+        return `
+          <section class="relative min-h-[78vh] px-4 py-12 sm:py-16 overflow-hidden" style="${bgStyle}">
+            ${renderStickerOverlay('reasons', data, false)}
+            <div class="relative z-30 max-w-5xl mx-auto fade-in-view">
+              <div class="text-center mb-10">
+                <h2 class="font-heading text-4xl sm:text-6xl mb-2" style="color:var(--color-pink-deep);">${escapeHtml(r.heading)}</h2>
+                <p class="text-sm sm:text-base max-w-xl mx-auto" style="color:var(--color-ink-soft);">${escapeHtml(r.subtitle)}</p>
+              </div>
+
+              ${!visibleCards.length ? `
+                <div class="paper-card rounded-3xl p-10 text-center max-w-md mx-auto">
+                  <p class="text-sm" style="color:var(--color-ink-soft);">No reason cards yet. Open the Admin Panel to add your own cards!</p>
+                </div>
+              ` : `
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  ${visibleCards.map((c, idx) => {
+                    const badge = DECORATION_BADGES[c.decoration] || '';
+                    return `
+                      <article class="paper-card rounded-3xl p-6 relative hover:-translate-y-2 hover:shadow-xl transition duration-300 flex flex-col">
+                        <div class="flex items-center justify-between mb-3">
+                          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-pink-50" style="color:var(--color-pink-deep);">#${idx + 1}</span>
+                          ${badge ? `<span class="text-xl">${badge}</span>` : ''}
+                        </div>
+                        ${resolveMediaUrl(c.photo) ? `<img src="${resolveMediaUrl(c.photo)}" alt="${escapeHtml(c.heading)}" class="w-full h-44 object-cover rounded-2xl mb-4" />` : ''}
+                        <h3 class="font-serif-accent text-xl font-bold mb-2" style="color:var(--color-ink);">${escapeHtml(c.heading)}</h3>
+                        <p class="text-sm leading-relaxed whitespace-pre-line flex-1" style="color:var(--color-ink-soft);">${escapeHtml(c.description)}</p>
+                      </article>
+                    `;
+                  }).join('')}
+                </div>
+              `}
+              ${renderNextButton(data, 'reasons')}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderLetterSection(data) {
+        const l = data.letterScreen;
+        const lBgUrl = resolveMediaUrl(l.bgPhoto);
+        const lPhotoUrl = resolveMediaUrl(l.photo);
+        const bgStyle = lBgUrl
+          ? `background-image:linear-gradient(rgba(255,249,245,0.38), rgba(255,249,245,0.48)), url("${lBgUrl}"); background-size:cover; background-position:center; background-repeat:no-repeat;`
+          : '';
+        return `
+          <section class="relative min-h-[80vh] px-4 py-12 sm:py-16 overflow-hidden" style="${bgStyle}">
+            ${renderStickerOverlay('letter', data, false)}
+            <div class="relative z-30 max-w-3xl mx-auto fade-in-view">
+              <div class="text-center mb-10">
+                <h2 class="font-heading text-4xl sm:text-6xl mb-2" style="color:var(--color-pink-deep);">${escapeHtml(l.heading)}</h2>
+              </div>
+
+              ${!appState.letterOpened ? `
+                <div id="letter-envelope-trigger" class="envelope-wrapper max-w-md mx-auto paper-card rounded-3xl p-8 sm:p-10 text-center relative overflow-hidden hover:scale-[1.02] transition"
+                     style="background:linear-gradient(145deg, #fff5f8, #f7efff);">
+                  <div class="absolute top-0 left-0 right-0 h-28 opacity-40" style="background:linear-gradient(135deg, var(--color-pink), var(--color-lavender)); clip-path:polygon(0 0, 100% 0, 50% 100%);"></div>
+                  <div class="relative z-10 pt-8 pb-4">
+                    <div class="w-16 h-16 mx-auto rounded-full flex items-center justify-center shadow-lg text-white mb-5 anim-pulse"
+                         style="background:radial-gradient(circle at 30% 30%, #f472b6, #be185d);">
+                      <i data-lucide="heart" class="w-7 h-7 fill-current"></i>
+                    </div>
+                    <p class="font-heading text-3xl mb-2" style="color:var(--color-ink);">${escapeHtml(l.envelopeLabel)}</p>
+                    <p class="text-xs uppercase tracking-widest font-semibold" style="color:var(--color-pink-deep);">Tap to unseal letter</p>
+                  </div>
+                </div>
+              ` : `
+                <div class="letter-paper rounded-2xl p-7 sm:p-12 relative fade-in-view border border-pink-200/60">
+                  <!-- Decorative Stamp & Postmark -->
+                  <div class="flex items-start justify-between gap-4 mb-6">
+                    <div>
+                      <p class="font-heading text-3xl sm:text-4xl" style="color:var(--color-pink-deep);">${escapeHtml(l.salutation)}</p>
+                    </div>
+                    <div class="shrink-0 flex flex-col items-end gap-1">
+                      <div class="border-2 border-dashed border-pink-300 rounded-lg px-3 py-2 text-center bg-pink-50/60 rotate-2">
+                        <span class="block text-lg">🎀</span>
+                        <span class="block text-[9px] font-bold tracking-widest uppercase" style="color:var(--color-pink-deep);">${escapeHtml(l.stampText || 'SPECIAL')}</span>
+                      </div>
+                      <span class="text-[10px] tracking-widest uppercase opacity-60">${escapeHtml(l.postmarkDate || '')}</span>
+                    </div>
+                  </div>
+
+                  <div class="text-base sm:text-lg leading-8 whitespace-pre-line font-serif-accent" style="color:var(--color-ink);">
+                    ${escapeHtml(l.body)}
+                  </div>
+
+                  ${lPhotoUrl ? `
+                    <div class="mt-8 max-w-xs mx-auto">
+                      <div class="polaroid-frame" style="transform:rotate(-1.5deg);">
+                        <img src="${lPhotoUrl}" alt="Letter photo" class="w-full aspect-[4/3] object-cover rounded" />
+                      </div>
+                    </div>
+                  ` : ''}
+
+                  <div class="mt-8 flex items-end justify-between gap-4">
+                    <button id="letter-fold-btn" class="text-xs font-semibold underline opacity-70 hover:opacity-100" style="color:var(--color-pink-deep);">Fold back into envelope</button>
+                    <p class="font-heading text-3xl" style="color:var(--color-pink-deep);">${escapeHtml(l.signOff)}</p>
+                  </div>
+                </div>
+              `}
+              ${renderNextButton(data, 'letter')}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderSurpriseSection(data) {
+        const s = data.surpriseScreen;
+        const sBgUrl = resolveMediaUrl(s.bgPhoto);
+        const bgStyle = sBgUrl
+          ? `background-image:linear-gradient(rgba(255,249,245,0.32), rgba(255,249,245,0.42)), url("${sBgUrl}"); background-size:cover; background-position:center; background-repeat:no-repeat;`
+          : '';
+        return `
+          <section class="relative min-h-[82vh] flex items-center justify-center px-4 py-14 overflow-hidden" style="${bgStyle}">
+            ${renderStickerOverlay('surprise', data, false)}
+            <div class="relative z-30 max-w-2xl w-full paper-card rounded-[2.2rem] p-8 sm:p-12 text-center fade-in-view backdrop-blur-md bg-white/88">
+              <div class="washi-tape"></div>
+              <span class="inline-block text-4xl mb-4 anim-float">💗</span>
+              <h2 class="font-heading text-4xl sm:text-6xl mb-6" style="color:var(--color-pink-deep);">${escapeHtml(s.heading)}</h2>
+              <p class="text-lg sm:text-xl leading-relaxed whitespace-pre-line font-serif-accent mb-8" style="color:var(--color-ink);">
+                ${escapeHtml(s.message)}
+              </p>
+              <p class="font-heading text-3xl mb-7" style="color:var(--color-pink-deep);">${escapeHtml(s.closingNote)}</p>
+              <button id="surprise-celebrate-btn" class="px-7 py-3 rounded-full text-sm font-semibold text-white shadow-lg hover:scale-105 transition inline-flex items-center gap-2"
+                      style="background:linear-gradient(135deg, var(--color-pink-deep), #c084fc);">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>Celebrate Again 🎀</span>
+              </button>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderCustomSection(data, section) {
+        const c = (data.customSections && data.customSections[section.id]) || { heading: section.title, body: '', photo: null };
+        return `
+          <section class="relative min-h-[75vh] px-4 py-12 sm:py-16">
+            <div class="max-w-3xl mx-auto paper-card rounded-[2rem] p-8 sm:p-10 text-center fade-in-view">
+              <h2 class="font-heading text-4xl sm:text-6xl mb-5" style="color:var(--color-pink-deep);">${escapeHtml(c.heading || section.title)}</h2>
+              ${c.photo ? `<img src="${c.photo}" alt="${escapeHtml(c.heading)}" class="max-w-sm w-full mx-auto rounded-2xl mb-6 shadow-md" />` : ''}
+              <p class="text-base sm:text-lg leading-relaxed whitespace-pre-line" style="color:var(--color-ink);">${escapeHtml(c.body || 'Edit this custom section in the Admin Panel.')}</p>
+            </div>
+            ${renderNextButton(data, section.id)}
+          </section>
+        `;
+      }
+
+      /* =====================================================================
+         13. ADMIN LOGIN & COMPLETE ADMIN PANEL
+         ===================================================================== */
+      function renderAdminLogin() {
+        return `
+          <section class="min-h-screen flex items-center justify-center p-4">
+            <div class="max-w-md w-full paper-card rounded-[2rem] p-8 fade-in-view">
+              <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-10 h-10 rounded-2xl flex items-center justify-center text-white" style="background:linear-gradient(135deg, var(--color-pink-deep), #c084fc);">
+                    <i data-lucide="shield-check" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <h1 class="text-lg font-bold" style="color:var(--color-ink);">Private Admin Studio</h1>
+                    <p class="text-xs" style="color:var(--color-ink-soft);">Personalize Kavya’s Birthday World</p>
+                  </div>
+                </div>
+                <button id="admin-login-back" class="p-2 rounded-full hover:bg-pink-50 text-gray-500"><i data-lucide="x" class="w-5 h-5"></i></button>
+              </div>
+              <form id="admin-login-form" class="space-y-4">
+                <div>
+                  <label class="text-xs font-semibold block mb-1">Admin Username</label>
+                  <input id="admin-user-input" type="text" value="admin" class="w-full px-4 py-2.5 rounded-xl border border-pink-200 focus:outline-none focus:border-pink-400 text-sm" />
+                </div>
+                <div>
+                  <label class="text-xs font-semibold block mb-1">Admin Password</label>
+                  <input id="admin-pass-input" type="password" placeholder="Enter admin password…" class="w-full px-4 py-2.5 rounded-xl border border-pink-200 focus:outline-none focus:border-pink-400 text-sm" />
+                </div>
+                <p id="admin-login-error" class="hidden text-xs font-semibold text-rose-500"></p>
+                <button type="submit" class="w-full py-3 rounded-xl font-semibold text-white shadow-md transition hover:opacity-95" style="background:linear-gradient(135deg, var(--color-pink-deep), #c084fc);">
+                  Sign In to Admin Panel
+                </button>
+              </form>
+              <p class="mt-4 text-[11px] text-center" style="color:var(--color-ink-soft);">
+                Default preview credentials: <code class="bg-pink-50 px-1.5 py-0.5 rounded text-rose-600">admin</code> / <code class="bg-pink-50 px-1.5 py-0.5 rounded text-rose-600">kavya-admin</code> (change anytime inside Security tab).
+              </p>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderAdminPanel() {
+        const d = appState.draft;
+        const tabs = [
+          { id: 'overview', label: 'Overview & Publish', icon: 'layout-dashboard' },
+          { id: 'texts', label: 'Texts & Cards', icon: 'file-edit' },
+          { id: 'photos', label: 'Photos & Gallery', icon: 'images' },
+          { id: 'stickers', label: 'Sticker Manager', icon: 'sticker' },
+          { id: 'music', label: 'Music Player', icon: 'music' },
+          { id: 'design', label: 'Theme & Sections', icon: 'palette' },
+          { id: 'security', label: 'Passwords & Cloud', icon: 'shield-check' }
+        ];
+
+        return `
+          <div class="min-h-screen flex flex-col bg-[#fdf8fa]">
+            <!-- Admin Top Bar -->
+            <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-pink-100 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="text-xl">🎀</span>
+                <div>
+                  <h1 class="text-sm sm:text-base font-bold leading-tight" style="color:var(--color-ink);">Kavya’s World — Admin Studio</h1>
+                  <p class="text-[11px]" style="color:var(--color-ink-soft);">
+                    ${appState.storageMode === 'supabase' ? '☁️ Supabase Cloud' : appState.storageMode === 'server' ? '🖥️ Server Storage' : appState.storageMode === 'session_only' ? '⚠️ Preview Session Only (Connect Supabase or run .zip to persist)' : '💾 Browser IndexedDB'}
+                    ${appState.lastSavedAt ? ' • Saved ' + new Date(appState.lastSavedAt).toLocaleTimeString() : ''}
+                    ${appState.lastPublishedAt ? ' • Published ' + new Date(appState.lastPublishedAt).toLocaleTimeString() : ''}
+                  </p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="admin-preview-btn" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-pink-200 bg-pink-50/50 hover:bg-pink-100/60 transition inline-flex items-center gap-1.5" style="color:var(--color-pink-deep);">
+                  <i data-lucide="eye" class="w-3.5 h-3.5"></i><span>Preview</span>
+                </button>
+                <button id="admin-save-btn" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-gray-200 bg-white hover:bg-gray-50 transition inline-flex items-center gap-1.5">
+                  <i data-lucide="save" class="w-3.5 h-3.5"></i><span>Save Draft</span>
+                </button>
+                <button id="admin-publish-btn" class="px-4 py-1.5 rounded-xl text-xs font-semibold text-white shadow-sm hover:opacity-95 transition inline-flex items-center gap-1.5" style="background:linear-gradient(135deg, var(--color-pink-deep), #c084fc);">
+                  <i data-lucide="rocket" class="w-3.5 h-3.5"></i><span>${appState.hasUnpublishedChanges ? 'Publish Live •' : 'Publish Live'}</span>
+                </button>
+                <button id="admin-logout-btn" class="p-2 rounded-xl hover:bg-gray-100 text-gray-500" title="Exit Admin">
+                  <i data-lucide="log-out" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </header>
+
+            <div class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <!-- Sidebar Tabs -->
+              <aside class="lg:col-span-3">
+                <div class="bg-white rounded-2xl border border-pink-100 p-2 flex lg:flex-col gap-1 overflow-x-auto">
+                  ${tabs.map(t => `
+                    <button data-admin-tab="${t.id}" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition ${appState.adminTab === t.id ? 'text-white shadow-sm' : 'hover:bg-pink-50/70'}"
+                            style="${appState.adminTab === t.id ? 'background:linear-gradient(135deg, var(--color-pink-deep), #c084fc);' : 'color:var(--color-ink);'}">
+                      <i data-lucide="${t.icon}" class="w-4 h-4 shrink-0"></i>
+                      <span>${t.label}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </aside>
+
+              <!-- Tab Content -->
+              <main class="lg:col-span-9 space-y-6">
+                ${renderAdminTabContent(d)}
+              </main>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderAdminTabContent(d) {
+        switch (appState.adminTab) {
+          case 'overview': return renderAdminOverview(d);
+          case 'texts': return renderAdminTexts(d);
+          case 'photos': return renderAdminPhotos(d);
+          case 'stickers': return renderAdminStickers(d);
+          case 'music': return renderAdminMusic(d);
+          case 'design': return renderAdminDesign(d);
+          case 'security': return renderAdminSecurity(d);
+          default: return renderAdminOverview(d);
+        }
+      }
+
+      function renderAdminOverview(d) {
+        const totalStickersPlaced = Object.values(d.stickerPlacements).reduce((sum, arr) => sum + arr.length, 0);
+        return `
+          <div class="bg-white rounded-3xl border border-pink-100 p-6 space-y-5">
+            <div>
+              <h2 class="text-xl font-bold" style="color:var(--color-ink);">Welcome to Your Creative Studio 🎀</h2>
+              <p class="text-sm mt-1" style="color:var(--color-ink-soft);">Every single photo, sticker, message, card, font, color, and song is under your complete control. Nothing is auto-filled.</p>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="p-4 rounded-2xl bg-pink-50/60 border border-pink-100">
+                <p class="text-xs font-semibold text-rose-500">Memory Photos</p>
+                <p class="text-2xl font-bold mt-1">${d.memoriesScreen.photos.length}</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-purple-50/60 border border-purple-100">
+                <p class="text-xs font-semibold text-purple-600">Reason Cards</p>
+                <p class="text-2xl font-bold mt-1">${d.reasonsScreen.cards.length}</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-orange-50/60 border border-orange-100">
+                <p class="text-xs font-semibold text-orange-600">Stickers Placed</p>
+                <p class="text-2xl font-bold mt-1">${totalStickersPlaced}</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-100">
+                <p class="text-xs font-semibold text-emerald-700">Music Track</p>
+                <p class="text-sm font-bold mt-2 truncate">${(d.music.audioUrl || d.music.audioDataUrl) ? 'Uploaded ✓' : 'Not uploaded'}</p>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-pink-100 flex flex-wrap items-center gap-3">
+              <button id="export-backup-btn" class="px-4 py-2 rounded-xl text-xs font-semibold border border-pink-200 hover:bg-pink-50 inline-flex items-center gap-2">
+                <i data-lucide="download" class="w-4 h-4"></i><span>Export Full Backup (.json)</span>
+              </button>
+              <label class="px-4 py-2 rounded-xl text-xs font-semibold border border-pink-200 hover:bg-pink-50 inline-flex items-center gap-2 cursor-pointer">
+                <i data-lucide="upload" class="w-4 h-4"></i><span>Import Backup (.json)</span>
+                <input id="import-backup-input" type="file" accept=".json,application/json" class="hidden" />
+              </label>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderAdminTexts(d) {
+        return `
+          <!-- Password & Welcome -->
+          <div class="bg-white rounded-3xl border border-pink-100 p-6 space-y-4">
+            <h2 class="text-lg font-bold">1. Password &amp; Welcome Screens</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <div>
+                <label class="text-xs font-semibold block mb-1">Password Screen Welcome Text</label>
+                <input data-bind="passwordScreen.welcomeMessage" value="${escapeHtml(d.passwordScreen.welcomeMessage)}" class="w-full px-3.5 py-2 rounded-xl border border-pink-200" />
+              </div>
+              <div>
+                <label class="text-xs font-semibold block mb-1">Password Hint (Optional)</label>
+                <input data-bind="passwordScreen.hint" value="${escapeHtml(d.passwordScreen.hint)}" placeholder="Leave blank for no hint" class="w-full px-3.5 py-2 rounded-xl border border-pink-200" />
+              </div>
+              <div>
+                <label class="text-xs font-semibold block mb-1">Birthday Welcome Heading</label>
+                <input data-bind="welcomeScreen.heading" value="${escapeHtml(d.welcomeScreen.heading)}" class="w-full px-3.5 py-2 rounded-xl border border-pink-200" />
+              </div>
+              <div>
+                <label class="text-xs font-semibold block mb-1">Welcome Continue Button</label>
+                <input data-bind="welcomeScreen.buttonLabel" value="${escapeHtml(d.welcomeScreen.buttonLabel)}" class="w-full px-3.5 py-2 rounded-xl border border-pink-200" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="text-xs font-semibold block mb-1">Welcome Subtitle</label>
+                <input data-bind="welcomeScreen.subtitle" value="${escapeHtml(d.welcomeScreen.subtitle)}" class="w-full px-3.5 py-2 rounded-xl border border-pink-200" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="text-xs font-semibold block mb-1">Welcome Photo Caption</label>
+                <input data-bind="welcomeScreen.photoCaption" value="${escapeHtml(d.welcomeScreen.photoCaption)}" class="w-full px-3.5 py-2 rounded-xl border border-pink-200" />
+              </div>
+            </div>
+          </div>
+
+          <!-- A Little Message -->
+          <div class="bg-white rounded-3xl border border-pink-100 p-6 space-y-4">
+            <h2 class="text-lg font-bold">2. A Little Message For You</h2>
+            <div class="space-y-3 text-sm">
+              <div>
+                <label class="text-xs font-semibold block mb-1">Section Heading</label>
+                <input data-bind="messageScreen.heading" value="${escapeHtml(d.messageScreen.heading)}" class="w-full px-3.5 py-2 rounded-xl border border-pink-200" />
+              </div>
+              <div>
+                <label class="text-xs font-semibold block mb-1">Your Heartfelt Message</label>
+                <textarea data-bind="messageScreen.body" rows="5" class="w-full px-3.5 py-2 rounded-xl border border-pink-200">${escapeHtml(d.messageScreen.body)}</textarea>
+              </div>
+              <div>
+                <label class="text-xs font-semibold block mb-1">Photo Caption</label>
+                <input data-bind="messageScreen.photoCaption" value="${escapeHtml(d.messageScreen.photoCaption)}" class="w-full px-3.5 py-2 rounded-xl border border-pink-200" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Reasons Cards -->
+          <div class="bg-white rounded-3xl border border-pink-100 p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-lg font-bold">3. Reasons Why You Are Special (${d.reasonsScreen.cards.length} cards)</h2>
+                <p class="text-xs" style="color:var(--color-ink-soft);">Add, delete, reorder, and decide how many cards to display.</p>
+              </div>
+              <button id="add-reason-card-btn" class="px-4 py-2 rounded-xl text-xs font-semibold text-white" style="background:var(--color-pink-deep);">+ Add Reason Card</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+              <div>
+                <label class="text-xs font-semibold block mb-1">Section Heading</label>
+                <input data-bind="reasonsScreen.heading" value="${escapeHtml(d.reasonsScreen.heading)}" class="w-full px-3.5 py-2 rounded-xl border border-pink-200" />
+              </div>
+              <div>
+                <label class="text-xs font-semibold block mb-1">Max Cards to Display (0 = show all)</label>
+                <input id="reasons-display-count" type="number" min="0" value="${d.reasonsScreen.displayCount || 0}" class="w-full px-3.5 py-2 rounded-xl border border-pink-200" />
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              ${d.reasonsScreen.cards.map((c, idx) => `
+                <div class="p-4 rounded-2xl border border-pink-100 bg-pink-50/25 space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-rose-500">Card #${idx + 1}</span>
+                    <div class="flex items-center gap-1">
+                      <button data-reason-move="${c.id}:-1" class="p-1.5 rounded-lg hover:bg-white" title="Move Up"><i data-lucide="arrow-up" class="w-3.5 h-3.5"></i></button>
+                      <button data-reason-move="${c.id}:1" class="p-1.5 rounded-lg hover:bg-white" title="Move Down"><i data-lucide="arrow-down" class="w-3.5 h-3.5"></i></button>
+                      <button data-reason-del="${c.id}" class="p-1.5 rounded-lg hover:bg-rose-100 text-rose-600" title="Delete Card"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                    <input data-reason-field="${c.id}:heading" value="${escapeHtml(c.heading)}" placeholder="Card heading" class="sm:col-span-2 px-3 py-2 rounded-xl border border-pink-200 bg-white" />
+                    <select data-reason-field="${c.id}:decoration" class="px-3 py-2 rounded-xl border border-pink-200 bg-white">
+                      ${Object.keys(DECORATION_BADGES).map(k => `<option value="${k}" ${c.decoration === k ? 'selected' : ''}>Decor: ${k} ${DECORATION_BADGES[k]}</option>`).join('')}
+                    </select>
+                  </div>
+                  <textarea data-reason-field="${c.id}:description" rows="2" placeholder="Write why she's special…" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white text-xs">${escapeHtml(c.description)}</textarea>
+                  <div class="flex items-center gap-3">
+                    ${resolveMediaUrl(c.photo) ? `<img src="${resolveMediaUrl(c.photo)}" class="w-12 h-12 rounded-lg object-cover border border-pink-200" />` : ''}
+                    <label class="px-3 py-1.5 rounded-lg border border-pink-200 bg-white text-xs font-semibold cursor-pointer hover:bg-pink-50">
+                      ${c.photo ? 'Replace Photo' : '+ Optional Photo'}
+                      <input type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" data-reason-photo="${c.id}" class="hidden" />
+                    </label>
+                    ${c.photo ? `<button data-reason-clear-photo="${c.id}" class="text-xs text-rose-500 underline">Remove photo</button>` : ''}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Birthday Letter -->
+          <div class="bg-white rounded-3xl border border-pink-100 p-6 space-y-4">
+            <h2 class="text-lg font-bold">4. A Special Birthday Letter</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+              <div>
+                <label class="text-xs font-semibold block mb-1">Salutation</label>
+                <input data-bind="letterScreen.salutation" value="${escapeHtml(d.letterScreen.salutation)}" class="w-full px-3.5 py-2 rounded-xl border border-pink-200" />
+              </div>
+              <div>
+                <label class="text-xs font-semibold block mb-1">Sign-Off</label>
+                <input data-bind="letterScreen.signOff" value="${escapeHtml(d.letterScreen.signOff)}" class="w-full px-3.5 py-2 rounded-xl border border-pink-200" />
+              </div>
+              <div>
+                <label class="text-xs font-semibold block mb-1">Stamp Text</label>
+                <input data-bind="letterScreen.stampText" value="${escapeHtml(d.letterScreen.stampText)}" class="w-full px-3.5 py-2 rounded-xl border border-pink-200" />
+              </div>
+              <div>
+                <label class="text-xs font-semibold block mb-1">Postmark Label</label>
+                <input data-bind="letterScreen.postmarkDate" value="${escapeHtml(d.letterScreen.postmarkDate)}" class="w-full px-3.5 py-2 rounded-xl border border-pink-200" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="text-xs font-semibold block mb-1">Letter Content</label>
+                <textarea data-bind="letterScreen.body" rows="6" class="w-full px-3.5 py-2 rounded-xl border border-pink-200">${escapeHtml(d.letterScreen.body)}</textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Final Surprise -->
+          <div class="bg-white rounded-3xl border border-pink-100 p-6 space-y-4">
+            <h2 class="text-lg font-bold">5. Final Surprise</h2>
+            <div class="space-y-3 text-sm">
+              <div>
+                <label class="text-xs font-semibold block mb-1">Heading</label>
+                <input data-bind="surpriseScreen.heading" value="${escapeHtml(d.surpriseScreen.heading)}" class="w-full px-3.5 py-2 rounded-xl border border-pink-200" />
+              </div>
+              <div>
+                <label class="text-xs font-semibold block mb-1">Emotional Final Message</label>
+                <textarea data-bind="surpriseScreen.message" rows="4" class="w-full px-3.5 py-2 rounded-xl border border-pink-200">${escapeHtml(d.surpriseScreen.message)}</textarea>
+              </div>
+              <div>
+                <label class="text-xs font-semibold block mb-1">Closing Signature</label>
+                <input data-bind="surpriseScreen.closingNote" value="${escapeHtml(d.surpriseScreen.closingNote)}" class="w-full px-3.5 py-2 rounded-xl border border-pink-200" />
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderPhotoSlotCard(label, path, currentUrl) {
+        const resolved = resolveMediaUrl(currentUrl);
+        return `
+          <div class="p-4 rounded-2xl border border-pink-100 bg-pink-50/20 flex items-center gap-4">
+            <div class="w-16 h-16 rounded-xl overflow-hidden shrink-0 photo-placeholder">
+              ${resolved ? `<img src="${resolved}" class="w-full h-full object-cover" />` : `<i data-lucide="image" class="w-5 h-5 text-pink-300"></i>`}
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-bold truncate">${label}</p>
+              <div class="flex flex-wrap items-center gap-2 mt-2">
+                <label class="px-3 py-1 rounded-lg text-xs font-semibold text-white cursor-pointer" style="background:var(--color-pink-deep);">
+                  ${currentUrl ? 'Replace' : 'Upload Photo'}
+                  <input type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" data-slot-upload="${path}" class="hidden" />
+                </label>
+                ${currentUrl ? `
+                  <button data-slot-crop="${path}" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-pink-200 bg-white hover:bg-pink-50">Crop / Resize</button>
+                  <button data-slot-clear="${path}" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-rose-500 hover:bg-rose-50">Remove</button>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderAdminPhotos(d) {
+        return `
+          <!-- Individual Section Photo Controls -->
+          <div class="bg-white rounded-3xl border border-pink-100 p-6 space-y-4">
+            <div>
+              <h2 class="text-lg font-bold">Section Photographs &amp; Backgrounds</h2>
+              <p class="text-xs" style="color:var(--color-ink-soft);">Individual photo controls for every screen (JPG, JPEG, PNG, WebP) with built-in crop &amp; resize.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${renderPhotoSlotCard('Password Entry Background', 'passwordScreen.bgPhoto', d.passwordScreen.bgPhoto)}
+              ${renderPhotoSlotCard('Welcome Screen Personal Photo', 'welcomeScreen.photo', d.welcomeScreen.photo)}
+              ${renderPhotoSlotCard('Welcome Screen Background', 'welcomeScreen.bgPhoto', d.welcomeScreen.bgPhoto)}
+              ${renderPhotoSlotCard('Birthday Message Personal Photo', 'messageScreen.photo', d.messageScreen.photo)}
+              ${renderPhotoSlotCard('Birthday Message Background', 'messageScreen.bgPhoto', d.messageScreen.bgPhoto)}
+              ${renderPhotoSlotCard('Memories Section Background', 'memoriesScreen.bgPhoto', d.memoriesScreen.bgPhoto)}
+              ${renderPhotoSlotCard('Reasons Section Background', 'reasonsScreen.bgPhoto', d.reasonsScreen.bgPhoto)}
+              ${renderPhotoSlotCard('Letter Optional Photo', 'letterScreen.photo', d.letterScreen.photo)}
+              ${renderPhotoSlotCard('Letter Section Background', 'letterScreen.bgPhoto', d.letterScreen.bgPhoto)}
+              ${renderPhotoSlotCard('Final Surprise Background', 'surpriseScreen.bgPhoto', d.surpriseScreen.bgPhoto)}
+            </div>
+          </div>
+
+          <!-- Memories Photo Gallery Manager -->
+          <div class="bg-white rounded-3xl border border-pink-100 p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-lg font-bold">Our Little Memories Gallery (${d.memoriesScreen.photos.length} photos)</h2>
+                <p class="text-xs" style="color:var(--color-ink-soft);">Upload multiple photos, crop &amp; resize, rearrange, edit captions, and switch layout.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="memories-layout-select" class="px-3 py-2 rounded-xl border border-pink-200 text-xs font-semibold bg-white">
+                  <option value="polaroid" ${d.memoriesScreen.layout === 'polaroid' ? 'selected' : ''}>Layout: Polaroid Scrapbook</option>
+                  <option value="masonry" ${d.memoriesScreen.layout === 'masonry' ? 'selected' : ''}>Layout: Pinterest Masonry</option>
+                  <option value="grid" ${d.memoriesScreen.layout === 'grid' ? 'selected' : ''}>Layout: Clean Square Grid</option>
+                  <option value="carousel" ${d.memoriesScreen.layout === 'carousel' ? 'selected' : ''}>Layout: Slideshow Carousel</option>
+                </select>
+                <label class="px-4 py-2 rounded-xl text-xs font-semibold text-white cursor-pointer inline-flex items-center gap-1.5" style="background:linear-gradient(135deg, var(--color-pink-deep), #c084fc);">
+                  <i data-lucide="upload" class="w-3.5 h-3.5"></i><span>Upload Photos</span>
+                  <input id="memories-multi-upload" type="file" multiple accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="hidden" />
+                </label>
+              </div>
+            </div>
+
+            ${!d.memoriesScreen.photos.length ? `
+              <div class="photo-placeholder rounded-2xl p-10">
+                <i data-lucide="images" class="w-10 h-10 text-pink-300 mb-2"></i>
+                <p class="text-sm font-semibold">No memory photos uploaded yet</p>
+                <p class="text-xs opacity-80 mt-1">Click “Upload Photos” above to add JPG, JPEG, PNG, or WebP photographs.</p>
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                ${d.memoriesScreen.photos.map((p, idx) => `
+                  <div class="p-3 rounded-2xl border border-pink-100 bg-pink-50/20 space-y-2.5">
+                    <img src="${resolveMediaUrl(p.url || p.dataUrl)}" class="w-full h-40 object-cover rounded-xl" />
+                    <input data-mem-caption="${p.id}" value="${escapeHtml(p.caption)}" placeholder="Write a cute caption…" class="w-full px-3 py-1.5 rounded-lg border border-pink-200 bg-white text-xs" />
+                    <div class="flex items-center justify-between gap-1 text-xs">
+                      <div class="flex items-center gap-1">
+                        <button data-mem-move="${p.id}:-1" class="p-1.5 rounded-lg bg-white border border-pink-100 hover:bg-pink-50" title="Move Left"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i></button>
+                        <button data-mem-move="${p.id}:1" class="p-1.5 rounded-lg bg-white border border-pink-100 hover:bg-pink-50" title="Move Right"><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>
+                      </div>
+                      <div class="flex items-center gap-1">
+                        <button data-mem-crop="${p.id}" class="px-2 py-1 rounded-lg bg-white border border-pink-200 hover:bg-pink-50 font-semibold">Crop</button>
+                        <label class="px-2 py-1 rounded-lg bg-white border border-pink-200 hover:bg-pink-50 font-semibold cursor-pointer">
+                          Replace
+                          <input type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" data-mem-replace="${p.id}" class="hidden" />
+                        </label>
+                        <button data-mem-del="${p.id}" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50" title="Delete"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      function renderAdminStickers(d) {
+        const target = appState.stickerTargetScreen;
+        const placements = d.stickerPlacements[target] || [];
+        const selected = placements.find(p => p.id === appState.selectedStickerPlacementId) || null;
+        return `
+          <div class="bg-white rounded-3xl border border-pink-100 p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-lg font-bold">Complete Custom Sticker Manager</h2>
+                <p class="text-xs" style="color:var(--color-ink-soft);">Zero stickers are added automatically. Upload your own PNG, SVG, WebP, or GIF stickers and place them anywhere on any page.</p>
+              </div>
+              <label class="px-4 py-2 rounded-xl text-xs font-semibold text-white cursor-pointer inline-flex items-center gap-1.5" style="background:linear-gradient(135deg, var(--color-pink-deep), #c084fc);">
+                <i data-lucide="upload" class="w-3.5 h-3.5"></i><span>Upload Stickers (PNG/SVG/WebP/GIF)</span>
+                <input id="sticker-lib-upload" type="file" multiple accept=".png,.svg,.webp,.gif,image/png,image/svg+xml,image/webp,image/gif" class="hidden" />
+              </label>
+            </div>
+
+            <!-- Target Screen Selector -->
+            <div class="flex flex-wrap gap-1.5">
+              ${SCREEN_META.map(sc => {
+                const count = (d.stickerPlacements[sc.id] || []).length;
+                const active = sc.id === target;
+                return `
+                  <button data-sticker-screen-tab="${sc.id}" class="px-3 py-1.5 rounded-full text-xs font-semibold transition ${active ? 'text-white shadow-sm' : 'bg-pink-50/70 hover:bg-pink-100'}"
+                          style="${active ? 'background:var(--color-pink-deep);' : 'color:var(--color-ink);'}">
+                    ${sc.label} (${count})
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Uploaded Sticker Collection -->
+            <div class="p-4 rounded-2xl bg-pink-50/35 border border-pink-100 space-y-3">
+              <p class="text-xs font-bold uppercase tracking-wider" style="color:var(--color-pink-deep);">Your Uploaded Sticker Library (${d.stickerLibrary.length})</p>
+              ${!d.stickerLibrary.length ? `
+                <p class="text-xs" style="color:var(--color-ink-soft);">Your library is empty. Upload PNG, SVG, WebP, or GIF stickers above, then click any sticker to place it onto <strong>${SCREEN_META.find(s => s.id === target)?.label}</strong>.</p>
+              ` : `
+                <div class="flex flex-wrap gap-3">
+                  ${d.stickerLibrary.map(st => `
+                    <div class="p-2 rounded-xl bg-white border border-pink-100 flex flex-col items-center gap-1.5 w-24 shadow-sm">
+                      <img src="${resolveMediaUrl(st.url || st.dataUrl)}" alt="${escapeHtml(st.name)}" class="w-12 h-12 object-contain" />
+                      <div class="flex items-center gap-1 w-full">
+                        <button data-place-sticker="${st.id}" class="flex-1 py-1 rounded-lg text-[10px] font-bold text-white" style="background:var(--color-pink-deep);">+ Place</button>
+                        <button data-del-lib-sticker="${st.id}" class="p-1 rounded-lg text-rose-500 hover:bg-rose-50" title="Remove from library"><i data-lucide="x" class="w-3 h-3"></i></button>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              `}
+            </div>
+
+            <!-- Interactive Drag-and-Drop Stage -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <div class="lg:col-span-7">
+                <div class="flex items-center justify-between mb-2">
+                  <p class="text-xs font-bold">Interactive Placement Stage — ${SCREEN_META.find(s => s.id === target)?.label}</p>
+                  <p class="text-[11px]" style="color:var(--color-ink-soft);">Drag stickers anywhere to position</p>
+                </div>
+                <div id="sticker-stage" class="relative w-full aspect-[16/10] rounded-2xl border-2 border-dashed border-pink-300 overflow-hidden select-none"
+                     style="background:linear-gradient(135deg, var(--color-cream), #f9effc);">
+                  <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-45 text-center p-6">
+                    <div>
+                      <p class="font-heading text-3xl" style="color:var(--color-pink-deep);">${SCREEN_META.find(s => s.id === target)?.label}</p>
+                      <p class="text-xs mt-1">${placements.length ? 'Click or drag any sticker to customize' : 'No stickers placed on this page yet'}</p>
+                    </div>
+                  </div>
+                  ${renderStickerOverlay(target, d, true)}
+                </div>
+              </div>
+
+              <!-- Selected Sticker Inspector -->
+              <div class="lg:col-span-5 p-4 rounded-2xl border border-pink-100 bg-pink-50/20 space-y-3">
+                <p class="text-xs font-bold uppercase tracking-wider" style="color:var(--color-pink-deep);">Sticker Controls</p>
+                ${!selected ? `
+                  <p class="text-xs" style="color:var(--color-ink-soft);">Click a placed sticker on the stage (or place one from your library) to resize, rotate, adjust opacity, animate, replace, or delete it.</p>
+                ` : `
+                  <div class="space-y-3 text-xs">
+                    <div>
+                      <label class="font-semibold flex justify-between"><span>Size</span><span>${selected.size}px</span></label>
+                      <input id="st-size" type="range" min="24" max="240" value="${selected.size}" class="w-full" />
+                    </div>
+                    <div>
+                      <label class="font-semibold flex justify-between"><span>Rotation</span><span>${selected.rotation}°</span></label>
+                      <input id="st-rot" type="range" min="-180" max="180" value="${selected.rotation}" class="w-full" />
+                    </div>
+                    <div>
+                      <label class="font-semibold flex justify-between"><span>Opacity</span><span>${Math.round(selected.opacity * 100)}%</span></label>
+                      <input id="st-opacity" type="range" min="0.1" max="1" step="0.05" value="${selected.opacity}" class="w-full" />
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                      <div>
+                        <label class="font-semibold block mb-1">X Position (%)</label>
+                        <input id="st-x" type="number" min="0" max="100" value="${Math.round(selected.x)}" class="w-full px-2.5 py-1.5 rounded-lg border border-pink-200 bg-white" />
+                      </div>
+                      <div>
+                        <label class="font-semibold block mb-1">Y Position (%)</label>
+                        <input id="st-y" type="number" min="0" max="100" value="${Math.round(selected.y)}" class="w-full px-2.5 py-1.5 rounded-lg border border-pink-200 bg-white" />
+                      </div>
+                    </div>
+                    <div>
+                      <label class="font-semibold block mb-1">Animation Style</label>
+                      <select id="st-anim" class="w-full px-2.5 py-1.5 rounded-lg border border-pink-200 bg-white">
+                        <option value="static" ${selected.animation === 'static' ? 'selected' : ''}>Static (No animation)</option>
+                        <option value="float" ${selected.animation === 'float' ? 'selected' : ''}>Gentle Float</option>
+                        <option value="pulse" ${selected.animation === 'pulse' ? 'selected' : ''}>Soft Pulse</option>
+                        <option value="wiggle" ${selected.animation === 'wiggle' ? 'selected' : ''}>Cute Wiggle</option>
+                        <option value="spin" ${selected.animation === 'spin' ? 'selected' : ''}>Slow Spin</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="font-semibold block mb-1">Replace With Another Sticker</label>
+                      <select id="st-replace" class="w-full px-2.5 py-1.5 rounded-lg border border-pink-200 bg-white">
+                        ${d.stickerLibrary.map(st => `<option value="${st.id}" ${st.id === selected.stickerId ? 'selected' : ''}>${escapeHtml(st.name)}</option>`).join('')}
+                      </select>
+                    </div>
+                    <button id="st-delete-btn" class="w-full py-2 rounded-xl bg-rose-50 text-rose-600 font-semibold hover:bg-rose-100 transition">Delete Sticker From Page</button>
+                  </div>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderAdminMusic(d) {
+        return `
+          <div class="bg-white rounded-3xl border border-pink-100 p-6 space-y-5">
+            <div>
+              <h2 class="text-lg font-bold">Background Music Player</h2>
+              <p class="text-xs" style="color:var(--color-ink-soft);">Upload your own MP3 audio file. Music continues smoothly across all pages and never autoplays before visitor interaction.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <div>
+                <label class="text-xs font-semibold block mb-1">Song Title</label>
+                <input data-bind="music.title" value="${escapeHtml(d.music.title)}" class="w-full px-3.5 py-2 rounded-xl border border-pink-200" />
+              </div>
+              <div>
+                <label class="text-xs font-semibold block mb-1">Subtitle / Artist</label>
+                <input data-bind="music.subtitle" value="${escapeHtml(d.music.subtitle)}" class="w-full px-3.5 py-2 rounded-xl border border-pink-200" />
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-pink-100 bg-pink-50/25 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="text-sm font-bold">Audio File (MP3)</p>
+                <p class="text-xs" style="color:var(--color-ink-soft);">${d.music.audioFileName || 'No MP3 uploaded yet'}</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <label class="px-4 py-2 rounded-xl text-xs font-semibold text-white cursor-pointer" style="background:var(--color-pink-deep);">
+                  ${(d.music.audioUrl || d.music.audioDataUrl) ? 'Replace MP3' : 'Upload MP3'}
+                  <input id="music-mp3-upload" type="file" accept=".mp3,audio/mpeg,audio/*" class="hidden" />
+                </label>
+                ${(d.music.audioUrl || d.music.audioDataUrl) ? `<button id="music-clear-btn" class="px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50">Remove</button>` : ''}
+              </div>
+            </div>
+
+            ${renderPhotoSlotCard('Optional Music Cover Photograph', 'music.coverPhoto', d.music.coverPhoto)}
+          </div>
+        `;
+      }
+
+      function renderAdminDesign(d) {
+        const t = d.theme;
+        return `
+          <div class="bg-white rounded-3xl border border-pink-100 p-6 space-y-5">
+            <h2 class="text-lg font-bold">Colors, Fonts &amp; Atmosphere</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+              <label class="space-y-1 block"><span class="font-semibold">Pastel Pink</span><input type="color" data-theme="pink" value="${t.pink}" class="w-full h-10 rounded-xl cursor-pointer border border-pink-200" /></label>
+              <label class="space-y-1 block"><span class="font-semibold">Accent Rose</span><input type="color" data-theme="pinkDeep" value="${t.pinkDeep}" class="w-full h-10 rounded-xl cursor-pointer border border-pink-200" /></label>
+              <label class="space-y-1 block"><span class="font-semibold">Lavender</span><input type="color" data-theme="lavender" value="${t.lavender}" class="w-full h-10 rounded-xl cursor-pointer border border-pink-200" /></label>
+              <label class="space-y-1 block"><span class="font-semibold">Cream Canvas</span><input type="color" data-theme="cream" value="${t.cream}" class="w-full h-10 rounded-xl cursor-pointer border border-pink-200" /></label>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <div>
+                <label class="text-xs font-semibold block mb-1">Heading Font</label>
+                <select data-theme="headingFont" class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white">
+                  <option value="'Dancing Script', cursive" ${t.headingFont.includes('Dancing') ? 'selected' : ''}>Dancing Script (Cute Cursive)</option>
+                  <option value="'Caveat', cursive" ${t.headingFont.includes('Caveat') ? 'selected' : ''}>Caveat (Handwritten)</option>
+                  <option value="'Playfair Display', serif" ${t.headingFont.includes('Playfair') ? 'selected' : ''}>Playfair Display (Romantic Serif)</option>
+                  <option value="'Cormorant Garamond', serif" ${t.headingFont.includes('Cormorant') ? 'selected' : ''}>Cormorant Garamond (Editorial)</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs font-semibold block mb-1">Body Font</label>
+                <select data-theme="bodyFont" class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white">
+                  <option value="'Quicksand', 'Inter', sans-serif" ${t.bodyFont.includes('Quicksand') ? 'selected' : ''}>Quicksand (Soft &amp; Rounded)</option>
+                  <option value="'Nunito', sans-serif" ${t.bodyFont.includes('Nunito') ? 'selected' : ''}>Nunito (Friendly)</option>
+                  <option value="'Inter', sans-serif" ${t.bodyFont.includes('Inter') && !t.bodyFont.includes('Quicksand') ? 'selected' : ''}>Inter (Clean Modern)</option>
+                  <option value="'Cormorant Garamond', serif" ${t.bodyFont.includes('Cormorant') ? 'selected' : ''}>Cormorant Garamond (Journal)</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-5 text-xs font-semibold">
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" id="toggle-hearts" ${t.floatingHearts ? 'checked' : ''} class="w-4 h-4 accent-rose-500" />
+                <span>Show floating hearts &amp; sparkles</span>
+              </label>
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" id="toggle-confetti" ${t.confettiOnWelcome ? 'checked' : ''} class="w-4 h-4 accent-rose-500" />
+                <span>Confetti burst on welcome screen</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Section Order & Custom Sections -->
+          <div class="bg-white rounded-3xl border border-pink-100 p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-lg font-bold">Manage &amp; Rearrange Sections</h2>
+                <p class="text-xs" style="color:var(--color-ink-soft);">Reorder sections, hide/show them, or add your own custom sections.</p>
+              </div>
+              <button id="add-custom-section-btn" class="px-4 py-2 rounded-xl text-xs font-semibold text-white" style="background:var(--color-pink-deep);">+ Add Custom Section</button>
+            </div>
+            <div class="space-y-2.5">
+              ${d.sections.map((sec, idx) => `
+                <div class="p-3.5 rounded-2xl border border-pink-100 bg-pink-50/20 flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <input type="checkbox" data-sec-toggle="${sec.id}" ${sec.enabled ? 'checked' : ''} class="w-4 h-4 accent-rose-500" />
+                    <input data-sec-title="${sec.id}" value="${escapeHtml(sec.title)}" class="px-2.5 py-1 rounded-lg border border-pink-200 bg-white text-sm font-semibold" />
+                    ${sec.custom ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 font-bold">Custom</span>` : ''}
+                  </div>
+                  <div class="flex items-center gap-1">
+                    <button data-sec-move="${sec.id}:-1" class="p-1.5 rounded-lg bg-white border border-pink-100 hover:bg-pink-50"><i data-lucide="arrow-up" class="w-3.5 h-3.5"></i></button>
+                    <button data-sec-move="${sec.id}:1" class="p-1.5 rounded-lg bg-white border border-pink-100 hover:bg-pink-50"><i data-lucide="arrow-down" class="w-3.5 h-3.5"></i></button>
+                    ${sec.custom ? `<button data-sec-del="${sec.id}" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+                  </div>
+                  ${sec.custom ? `
+                    <div class="w-full pt-2 border-t border-pink-100 space-y-2 text-xs">
+                      <textarea data-custom-body="${sec.id}" rows="3" placeholder="Write content for this custom section…" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white">${escapeHtml(d.customSections[sec.id]?.body || '')}</textarea>
+                    </div>
+                  ` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderAdminSecurity() {
+        return `
+          <div class="bg-white rounded-3xl border border-pink-100 p-6 space-y-5">
+            <h2 class="text-lg font-bold">Passwords &amp; Access Control</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <div class="p-4 rounded-2xl border border-pink-100 bg-pink-50/20 space-y-3">
+                <p class="font-bold">Kavya’s Entry Password</p>
+                <input id="new-site-pass" type="password" placeholder="Enter new entry password…" class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white" />
+                <button id="update-site-pass-btn" class="px-4 py-2 rounded-xl text-xs font-semibold text-white" style="background:var(--color-pink-deep);">Update Entry Password</button>
+              </div>
+              <div class="p-4 rounded-2xl border border-pink-100 bg-pink-50/20 space-y-3">
+                <p class="font-bold">Private Admin Password</p>
+                <input id="new-admin-pass" type="password" placeholder="Enter new admin password…" class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white" />
+                <button id="update-admin-pass-btn" class="px-4 py-2 rounded-xl text-xs font-semibold text-white" style="background:var(--color-pink-deep);">Update Admin Password</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-pink-100 p-6 space-y-4">
+            <h2 class="text-lg font-bold">Persistent Storage &amp; Production Deployment (Supabase)</h2>
+            <p class="text-xs leading-relaxed" style="color:var(--color-ink-soft);">
+              Right now, your photos, stickers, MP3 audio, and edits are persisted locally in your browser’s IndexedDB so you can test everything immediately. For live public hosting with true server-side password verification and Supabase Storage + Postgres, deploy the included <strong>kavya-birthday-world-fullstack.zip</strong> package (contains Express server, Supabase SQL schema, and Edge Function).
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div>
+                <label class="font-semibold block mb-1">Supabase Project URL (Optional)</label>
+                <input id="cloud-sb-url" value="${escapeHtml(appState.cloud.supabaseUrl)}" placeholder="https://your-project.supabase.co" class="w-full px-3 py-2 rounded-xl border border-pink-200" />
+              </div>
+              <div>
+                <label class="font-semibold block mb-1">Supabase Anon Key (Optional)</label>
+                <input id="cloud-sb-key" type="password" value="${escapeHtml(appState.cloud.supabaseAnonKey)}" placeholder="eyJ..." class="w-full px-3 py-2 rounded-xl border border-pink-200" />
+              </div>
+            </div>
+            <button id="save-cloud-btn" class="px-4 py-2 rounded-xl text-xs font-semibold border border-pink-200 hover:bg-pink-50">Save Cloud Settings</button>
+          </div>
+        `;
+      }
+
+      /* =====================================================================
+         14. MAIN RENDER & EVENT BINDING
+         ===================================================================== */
+      function setByPath(obj, path, value) {
+        const parts = path.split('.');
+        let cur = obj;
+        for (let i = 0; i < parts.length - 1; i++) {
+          if (!cur[parts[i]]) cur[parts[i]] = {};
+          cur = cur[parts[i]];
+        }
+        cur[parts[parts.length - 1]] = value;
+      }
+
+      function getByPath(obj, path) {
+        return path.split('.').reduce((acc, k) => (acc ? acc[k] : undefined), obj);
+      }
+
+      function render() {
+        const root = document.getElementById('app-root');
+        const data = activeData();
+        applyTheme(data.theme);
+
+        const banner = document.getElementById('preview-banner');
+        if (appState.mode === 'preview_draft') banner.classList.remove('hidden');
+        else banner.classList.add('hidden');
+
+        if (appState.mode === 'visitor_locked') {
+          root.innerHTML = renderPasswordScreen(data);
+        } else if (appState.mode === 'admin_login') {
+          root.innerHTML = renderAdminLogin();
+        } else if (appState.mode === 'admin_panel') {
+          root.innerHTML = renderAdminPanel();
+        } else {
+          // visitor_unlocked or preview_draft
+          const enabled = data.sections.filter(s => s.enabled);
+          if (!enabled.some(s => s.id === appState.activeSection) && enabled.length) {
+            appState.activeSection = enabled[0].id;
+          }
+          const curSec = enabled.find(s => s.id === appState.activeSection);
+          let bodyHtml = '';
+          if (!curSec) {
+            bodyHtml = `<div class="p-16 text-center"><p>No sections enabled. Enable sections in the Admin Panel.</p></div>`;
+          } else if (curSec.id === 'welcome') bodyHtml = renderWelcomeSection(data);
+          else if (curSec.id === 'message') bodyHtml = renderMessageSection(data);
+          else if (curSec.id === 'memories') bodyHtml = renderMemoriesSection(data);
+          else if (curSec.id === 'reasons') bodyHtml = renderReasonsSection(data);
+          else if (curSec.id === 'letter') bodyHtml = renderLetterSection(data);
+          else if (curSec.id === 'surprise') bodyHtml = renderSurpriseSection(data);
+          else bodyHtml = renderCustomSection(data, curSec);
+
+          root.innerHTML = `
+            ${renderVisitorNavbar(data)}
+            <main class="flex-1 pb-24">${bodyHtml}</main>
+          `;
+        }
+
+        syncMusicPlayer();
+        attachEventListeners();
+        refreshIcons();
+      }
+
+      function attachEventListeners() {
+        const d = appState.draft;
+
+        // Preview banner buttons
+        const bannerPub = document.getElementById('banner-publish-btn');
+        if (bannerPub) bannerPub.onclick = () => publishDraft();
+        const bannerAdm = document.getElementById('banner-admin-btn');
+        if (bannerAdm) bannerAdm.onclick = () => { appState.mode = 'admin_panel'; render(); };
+
+        // Password screen
+        const pwForm = document.getElementById('visitor-password-form');
+        if (pwForm) {
+          pwForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const val = document.getElementById('visitor-password-input').value.trim();
+            let unlocked = false;
+            if (backendApiAvailable) {
+              try {
+                const res = await fetch('/api/auth/verify-site-password', {
+                  method: 'POST',
+                  credentials: 'same-origin',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ password: val })
+                });
+                if (res.ok) {
+                  unlocked = true;
+                  const pubRes = await fetch('/api/site/published', { credentials: 'same-origin' });
+                  if (pubRes.ok) {
+                    const pubJson = await pubRes.json();
+                    if (pubJson && pubJson.content) {
+                      appState.published = deepMergeSiteContent(pubJson.content);
+                    }
+                  }
+                }
+              } catch {}
+            } else {
+              const hash = await sha256Hex(val + appState.auth.siteSalt);
+              unlocked = (hash === appState.auth.sitePasswordHash);
+            }
+            if (unlocked) {
+              appState.mode = 'visitor_unlocked';
+              appState.activeSection = appState.published.sections.find(s => s.enabled)?.id || 'welcome';
+              render();
+              if (appState.published.theme.confettiOnWelcome) triggerConfetti();
+            } else {
+              const err = document.getElementById('visitor-password-error');
+              err.textContent = 'Oops, that’s not the secret word, bhondu 🎀 Try again!';
+              err.classList.remove('hidden');
+            }
+          });
+        }
+        const openAdminFromLock = document.getElementById('open-admin-from-lock');
+        if (openAdminFromLock) openAdminFromLock.onclick = () => { appState.mode = 'admin_login'; render(); };
+
+        // Admin Login
+        const adminLoginBack = document.getElementById('admin-login-back');
+        if (adminLoginBack) adminLoginBack.onclick = () => { appState.mode = 'visitor_locked'; render(); };
+        const adminLoginForm = document.getElementById('admin-login-form');
+        if (adminLoginForm) {
+          adminLoginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const u = document.getElementById('admin-user-input').value.trim();
+            const p = document.getElementById('admin-pass-input').value;
+            let authed = false;
+            if (backendApiAvailable) {
+              try {
+                const res = await fetch('/api/auth/admin-login', {
+                  method: 'POST',
+                  credentials: 'same-origin',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ username: u, password: p })
+                });
+                if (res.ok) {
+                  authed = true;
+                  const stRes = await fetch('/api/admin/state', { credentials: 'same-origin' });
+                  if (stRes.ok) {
+                    const st = await stRes.json();
+                    if (st.draft) appState.draft = deepMergeSiteContent(st.draft);
+                    if (st.published) appState.published = deepMergeSiteContent(st.published);
+                    if (st.lastSavedAt) appState.lastSavedAt = st.lastSavedAt;
+                    if (st.lastPublishedAt) appState.lastPublishedAt = st.lastPublishedAt;
+                  }
+                }
+              } catch {}
+            } else {
+              const hash = await sha256Hex(p + appState.auth.adminSalt);
+              authed = (u === appState.auth.adminUser && hash === appState.auth.adminPasswordHash);
+            }
+            if (authed) {
+              appState.mode = 'admin_panel';
+              try { sessionStorage.setItem('kavya_admin_session', '1'); } catch {}
+              showToast('Signed in to Admin Studio ✨', 'success');
+              render();
+            } else {
+              const err = document.getElementById('admin-login-error');
+              err.textContent = 'Incorrect admin username or password.';
+              err.classList.remove('hidden');
+            }
+          });
+        }
+
+        // Visitor Navigation
+        document.querySelectorAll('[data-nav-section]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            appState.activeSection = btn.getAttribute('data-nav-section');
+            appState.mobileNavOpen = false;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            render();
+          });
+        });
+
+        const mobileToggle = document.getElementById('mobile-menu-toggle');
+        if (mobileToggle) mobileToggle.onclick = () => { appState.mobileNavOpen = !appState.mobileNavOpen; render(); };
+        const navAdminBtn = document.getElementById('nav-admin-btn');
+        if (navAdminBtn) navAdminBtn.onclick = () => {
+          appState.mode = appState.mode === 'preview_draft' ? 'admin_panel' : 'admin_login';
+          render();
+        };
+        const navLockBtn = document.getElementById('nav-lock-btn');
+        if (navLockBtn) navLockBtn.onclick = () => { appState.mode = 'visitor_locked'; render(); };
+
+        // Welcome & Surprise confetti
+        const wcBtn = document.getElementById('welcome-confetti-btn');
+        if (wcBtn) wcBtn.onclick = triggerConfetti;
+        const scBtn = document.getElementById('surprise-celebrate-btn');
+        if (scBtn) scBtn.onclick = triggerConfetti;
+
+        // Carousel
+        const cPrev = document.getElementById('carousel-prev');
+        if (cPrev) cPrev.onclick = () => {
+          const len = activeData().memoriesScreen.photos.length;
+          appState.carouselIndex = (appState.carouselIndex - 1 + len) % len;
+          render();
+        };
+        const cNext = document.getElementById('carousel-next');
+        if (cNext) cNext.onclick = () => {
+          const len = activeData().memoriesScreen.photos.length;
+          appState.carouselIndex = (appState.carouselIndex + 1) % len;
+          render();
+        };
+
+        // Lightbox
+        document.querySelectorAll('[data-lightbox-src]').forEach(img => {
+          img.addEventListener('click', () => {
+            document.getElementById('lightbox-img').src = img.getAttribute('data-lightbox-src');
+            document.getElementById('lightbox-caption').textContent = img.getAttribute('data-lightbox-cap') || '';
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+          });
+        });
+
+        // Letter envelope
+        const envTrig = document.getElementById('letter-envelope-trigger');
+        if (envTrig) envTrig.onclick = () => { appState.letterOpened = true; render(); };
+        const foldBtn = document.getElementById('letter-fold-btn');
+        if (foldBtn) foldBtn.onclick = () => { appState.letterOpened = false; render(); };
+
+        // Admin Header Buttons
+        const aPrev = document.getElementById('admin-preview-btn');
+        if (aPrev) aPrev.onclick = () => { appState.mode = 'preview_draft'; appState.activeSection = 'welcome'; render(); };
+        const aSave = document.getElementById('admin-save-btn');
+        if (aSave) aSave.onclick = async () => { await saveAllToStorage(); showToast('Draft saved persistently ✓', 'success'); render(); };
+        const aPub = document.getElementById('admin-publish-btn');
+        if (aPub) aPub.onclick = () => publishDraft();
+        const aOut = document.getElementById('admin-logout-btn');
+        if (aOut) aOut.onclick = () => {
+          try { sessionStorage.removeItem('kavya_admin_session'); } catch {}
+          appState.mode = 'visitor_locked';
+          render();
+        };
+
+        // Admin Tabs
+        document.querySelectorAll('[data-admin-tab]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            appState.adminTab = btn.getAttribute('data-admin-tab');
+            try { sessionStorage.setItem('kavya_admin_tab', appState.adminTab); } catch {}
+            render();
+          });
+        });
+
+        // Export / Import Backup
+        const expBtn = document.getElementById('export-backup-btn');
+        if (expBtn) {
+          expBtn.onclick = async () => {
+            async function inlineIdbRefs(obj) {
+              if (typeof obj === 'string' && obj.startsWith('idb://')) {
+                const key = obj.slice(6);
+                const b = await dbGet(key, BLOB_STORE);
+                if (b instanceof Blob) return await readFileAsDataUrl(b);
+                return obj;
+              }
+              if (Array.isArray(obj)) return Promise.all(obj.map(inlineIdbRefs));
+              if (obj && typeof obj === 'object') {
+                const out = {};
+                for (const k of Object.keys(obj)) out[k] = await inlineIdbRefs(obj[k]);
+                return out;
+              }
+              return obj;
+            }
+            const portableDraft = await inlineIdbRefs(appState.draft);
+            const portablePublished = await inlineIdbRefs(appState.published);
+            const blob = new Blob([JSON.stringify({ published: portablePublished, draft: portableDraft }, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'kavya-birthday-world-backup.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Portable backup (with all photos & music) exported ✓', 'success');
+          };
+        }
+        const impInput = document.getElementById('import-backup-input');
+        if (impInput) {
+          impInput.onchange = async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            try {
+              const txt = await file.text();
+              const parsed = JSON.parse(txt);
+              if (parsed.draft) appState.draft = Object.assign(createDefaultSiteContent(), parsed.draft);
+              if (parsed.published) appState.published = Object.assign(createDefaultSiteContent(), parsed.published);
+              await saveAllToStorage();
+              showToast('Backup imported successfully ✨', 'success');
+              render();
+            } catch {
+              showToast('Invalid backup JSON file.', 'error');
+            }
+          };
+        }
+
+        // Generic data-bind inputs
+        document.querySelectorAll('[data-bind]').forEach(el => {
+          el.addEventListener('input', () => {
+            setByPath(d, el.getAttribute('data-bind'), el.value);
+            scheduleAutoSave();
+          });
+        });
+
+        // Reasons controls
+        const addReasonBtn = document.getElementById('add-reason-card-btn');
+        if (addReasonBtn) {
+          addReasonBtn.onclick = () => {
+            d.reasonsScreen.cards.push({
+              id: uid('reason'),
+              heading: 'New Reason ✨',
+              description: '',
+              photo: null,
+              decoration: 'heart'
+            });
+            saveAllToStorage();
+            render();
+          };
+        }
+        const rDisplay = document.getElementById('reasons-display-count');
+        if (rDisplay) {
+          rDisplay.onchange = () => {
+            d.reasonsScreen.displayCount = Math.max(0, parseInt(rDisplay.value, 10) || 0);
+            saveAllToStorage();
+          };
+        }
+        document.querySelectorAll('[data-reason-field]').forEach(el => {
+          const [id, field] = el.getAttribute('data-reason-field').split(':');
+          el.addEventListener('input', () => {
+            const card = d.reasonsScreen.cards.find(c => c.id === id);
+            if (card) { card[field] = el.value; scheduleAutoSave(); }
+          });
+        });
+        document.querySelectorAll('[data-reason-move]').forEach(btn => {
+          btn.onclick = () => {
+            const [id, dirStr] = btn.getAttribute('data-reason-move').split(':');
+            const dir = parseInt(dirStr, 10);
+            const idx = d.reasonsScreen.cards.findIndex(c => c.id === id);
+            const target = idx + dir;
+            if (idx >= 0 && target >= 0 && target < d.reasonsScreen.cards.length) {
+              const [item] = d.reasonsScreen.cards.splice(idx, 1);
+              d.reasonsScreen.cards.splice(target, 0, item);
+              saveAllToStorage();
+              render();
+            }
+          };
+        });
+        document.querySelectorAll('[data-reason-del]').forEach(btn => {
+          btn.onclick = async () => {
+            const id = btn.getAttribute('data-reason-del');
+            const ok = await showConfirm('Delete Reason Card', 'Remove this card from Reasons Why You Are Special?');
+            if (!ok) return;
+            d.reasonsScreen.cards = d.reasonsScreen.cards.filter(c => c.id !== id);
+            saveAllToStorage();
+            render();
+          };
+        });
+        document.querySelectorAll('[data-reason-photo]').forEach(inp => {
+          inp.onchange = async (e) => {
+            const file = e.target.files[0];
+            if (!file || !validatePhotoFile(file)) return;
+            const id = inp.getAttribute('data-reason-photo');
+            const raw = await readFileAsDataUrl(file);
+            openCropModal(raw, async (cropped) => {
+              const uploaded = await uploadMediaAsset(cropped, { bucket: 'photos', section: 'reasons', fileName: file.name });
+              const card = d.reasonsScreen.cards.find(c => c.id === id);
+              if (card) card.photo = uploaded.url;
+              await saveAllToStorage();
+              showToast('Card photo saved persistently ✨', 'success');
+              render();
+            });
+          };
+        });
+        document.querySelectorAll('[data-reason-clear-photo]').forEach(btn => {
+          btn.onclick = async () => {
+            const card = d.reasonsScreen.cards.find(c => c.id === btn.getAttribute('data-reason-clear-photo'));
+            if (card) card.photo = null;
+            await saveAllToStorage();
+            render();
+          };
+        });
+
+        // Section photo slot uploads
+        document.querySelectorAll('[data-slot-upload]').forEach(inp => {
+          inp.onchange = async (e) => {
+            const file = e.target.files[0];
+            if (!file || !validatePhotoFile(file)) return;
+            const path = inp.getAttribute('data-slot-upload');
+            const sectionKey = path.split('.')[0];
+            const raw = await readFileAsDataUrl(file);
+            openCropModal(raw, async (cropped) => {
+              const uploaded = await uploadMediaAsset(cropped, { bucket: 'photos', section: sectionKey, fileName: file.name });
+              setByPath(d, path, uploaded.url);
+              await saveAllToStorage();
+              showToast('Photo saved persistently ✓ Click Publish Live to update visitor view.', 'success');
+              render();
+            });
+          };
+        });
+        document.querySelectorAll('[data-slot-crop]').forEach(btn => {
+          btn.onclick = () => {
+            const path = btn.getAttribute('data-slot-crop');
+            const sectionKey = path.split('.')[0];
+            const cur = resolveMediaUrl(getByPath(d, path));
+            if (!cur) return;
+            openCropModal(cur, async (cropped) => {
+              const uploaded = await uploadMediaAsset(cropped, { bucket: 'photos', section: sectionKey, fileName: sectionKey + '-cropped.jpg' });
+              setByPath(d, path, uploaded.url);
+              await saveAllToStorage();
+              showToast('Photo cropped & saved ✓', 'success');
+              render();
+            });
+          };
+        });
+        document.querySelectorAll('[data-slot-clear]').forEach(btn => {
+          btn.onclick = async () => {
+            setByPath(d, btn.getAttribute('data-slot-clear'), null);
+            await saveAllToStorage();
+            render();
+          };
+        });
+
+        // Memories Gallery
+        const memLayout = document.getElementById('memories-layout-select');
+        if (memLayout) {
+          memLayout.onchange = async () => {
+            d.memoriesScreen.layout = memLayout.value;
+            await saveAllToStorage();
+            showToast('Gallery layout updated ✨', 'success');
+          };
+        }
+        const memMulti = document.getElementById('memories-multi-upload');
+        if (memMulti) {
+          memMulti.onchange = async (e) => {
+            const files = Array.from(e.target.files || []);
+            let added = 0;
+            for (const f of files) {
+              if (!validatePhotoFile(f)) continue;
+              const uploaded = await uploadMediaAsset(f, { bucket: 'photos', section: 'memories', fileName: f.name, mimeType: f.type });
+              d.memoriesScreen.photos.push({ id: uid('mem'), url: uploaded.url, dataUrl: uploaded.url, caption: '' });
+              added++;
+            }
+            if (added) {
+              await saveAllToStorage();
+              showToast(`Saved ${added} photo${added > 1 ? 's' : ''} to Memories 📸`, 'success');
+              render();
+            }
+          };
+        }
+        document.querySelectorAll('[data-mem-caption]').forEach(inp => {
+          inp.oninput = () => {
+            const p = d.memoriesScreen.photos.find(x => x.id === inp.getAttribute('data-mem-caption'));
+            if (p) { p.caption = inp.value; scheduleAutoSave(); }
+          };
+        });
+        document.querySelectorAll('[data-mem-move]').forEach(btn => {
+          btn.onclick = () => {
+            const [id, dirStr] = btn.getAttribute('data-mem-move').split(':');
+            const idx = d.memoriesScreen.photos.findIndex(x => x.id === id);
+            const target = idx + parseInt(dirStr, 10);
+            if (idx >= 0 && target >= 0 && target < d.memoriesScreen.photos.length) {
+              const [item] = d.memoriesScreen.photos.splice(idx, 1);
+              d.memoriesScreen.photos.splice(target, 0, item);
+              saveAllToStorage();
+              render();
+            }
+          };
+        });
+        document.querySelectorAll('[data-mem-crop]').forEach(btn => {
+          btn.onclick = () => {
+            const p = d.memoriesScreen.photos.find(x => x.id === btn.getAttribute('data-mem-crop'));
+            if (!p) return;
+            const cur = resolveMediaUrl(p.url || p.dataUrl);
+            if (!cur) return;
+            openCropModal(cur, async (cropped) => {
+              const uploaded = await uploadMediaAsset(cropped, { bucket: 'photos', section: 'memories', fileName: 'memory-cropped.jpg' });
+              p.url = uploaded.url;
+              p.dataUrl = uploaded.url;
+              await saveAllToStorage();
+              showToast('Memory photo cropped ✓', 'success');
+              render();
+            });
+          };
+        });
+        document.querySelectorAll('[data-mem-replace]').forEach(inp => {
+          inp.onchange = async (e) => {
+            const f = e.target.files[0];
+            if (!f || !validatePhotoFile(f)) return;
+            const p = d.memoriesScreen.photos.find(x => x.id === inp.getAttribute('data-mem-replace'));
+            if (!p) return;
+            const raw = await readFileAsDataUrl(f);
+            openCropModal(raw, async (cropped) => {
+              const uploaded = await uploadMediaAsset(cropped, { bucket: 'photos', section: 'memories', fileName: f.name });
+              p.url = uploaded.url;
+              p.dataUrl = uploaded.url;
+              await saveAllToStorage();
+              showToast('Memory photo replaced ✓', 'success');
+              render();
+            });
+          };
+        });
+        document.querySelectorAll('[data-mem-del]').forEach(btn => {
+          btn.onclick = async () => {
+            const ok = await showConfirm('Delete Photo', 'Remove this photo from Our Little Memories?');
+            if (!ok) return;
+            const id = btn.getAttribute('data-mem-del');
+            d.memoriesScreen.photos = d.memoriesScreen.photos.filter(x => x.id !== id);
+            saveAllToStorage();
+            render();
+          };
+        });
+
+        // Sticker Manager
+        document.querySelectorAll('[data-sticker-screen-tab]').forEach(btn => {
+          btn.onclick = () => {
+            appState.stickerTargetScreen = btn.getAttribute('data-sticker-screen-tab');
+            appState.selectedStickerPlacementId = null;
+            render();
+          };
+        });
+        const stLibUpload = document.getElementById('sticker-lib-upload');
+        if (stLibUpload) {
+          stLibUpload.onchange = async (e) => {
+            const files = Array.from(e.target.files || []);
+            let count = 0;
+            for (const f of files) {
+              if (!validateStickerFile(f)) continue;
+              const uploaded = await uploadMediaAsset(f, { bucket: 'stickers', section: 'stickers', fileName: f.name, mimeType: f.type });
+              d.stickerLibrary.push({ id: uid('stk'), name: f.name, url: uploaded.url, dataUrl: uploaded.url });
+              count++;
+            }
+            if (count) {
+              await saveAllToStorage();
+              showToast(`Uploaded ${count} sticker${count > 1 ? 's' : ''} to your library 🎀`, 'success');
+              render();
+            }
+          };
+        }
+        document.querySelectorAll('[data-place-sticker]').forEach(btn => {
+          btn.onclick = () => {
+            const stickerId = btn.getAttribute('data-place-sticker');
+            const target = appState.stickerTargetScreen;
+            if (!d.stickerPlacements[target]) d.stickerPlacements[target] = [];
+            const placed = {
+              id: uid('pl'),
+              stickerId,
+              x: 20 + Math.round(Math.random() * 60),
+              y: 20 + Math.round(Math.random() * 60),
+              size: 84,
+              rotation: 0,
+              opacity: 1,
+              animation: 'static'
+            };
+            d.stickerPlacements[target].push(placed);
+            appState.selectedStickerPlacementId = placed.id;
+            saveAllToStorage();
+            render();
+          };
+        });
+        document.querySelectorAll('[data-del-lib-sticker]').forEach(btn => {
+          btn.onclick = async () => {
+            const ok = await showConfirm('Delete Sticker', 'Remove this sticker from your library and any pages where it is placed?');
+            if (!ok) return;
+            const id = btn.getAttribute('data-del-lib-sticker');
+            d.stickerLibrary = d.stickerLibrary.filter(s => s.id !== id);
+            Object.keys(d.stickerPlacements).forEach(sc => {
+              d.stickerPlacements[sc] = d.stickerPlacements[sc].filter(p => p.stickerId !== id);
+            });
+            appState.selectedStickerPlacementId = null;
+            saveAllToStorage();
+            render();
+          };
+        });
+
+        // Interactive Sticker Stage Dragging
+        const stage = document.getElementById('sticker-stage');
+        if (stage) {
+          stage.querySelectorAll('.placed-sticker.editable').forEach(el => {
+            el.addEventListener('pointerdown', (e) => {
+              e.stopPropagation();
+              const pid = el.getAttribute('data-placement-id');
+              appState.selectedStickerPlacementId = pid;
+              const target = appState.stickerTargetScreen;
+              const item = (d.stickerPlacements[target] || []).find(p => p.id === pid);
+              if (!item) return;
+
+              const rect = stage.getBoundingClientRect();
+              el.setPointerCapture(e.pointerId);
+
+              const onMove = (mv) => {
+                const x = Math.max(0, Math.min(100, ((mv.clientX - rect.left) / rect.width) * 100));
+                const y = Math.max(0, Math.min(100, ((mv.clientY - rect.top) / rect.height) * 100));
+                item.x = Math.round(x * 10) / 10;
+                item.y = Math.round(y * 10) / 10;
+                el.style.left = item.x + '%';
+                el.style.top = item.y + '%';
+              };
+              const onUp = () => {
+                el.removeEventListener('pointermove', onMove);
+                el.removeEventListener('pointerup', onUp);
+                saveAllToStorage();
+                render();
+              };
+              el.addEventListener('pointermove', onMove);
+              el.addEventListener('pointerup', onUp);
+            });
+          });
+        }
+
+        // Sticker Inspector Controls
+        const bindStickerControl = (id, prop, parseFn, reRenderOnChange = false) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          const handler = () => {
+            const arr = d.stickerPlacements[appState.stickerTargetScreen] || [];
+            const item = arr.find(p => p.id === appState.selectedStickerPlacementId);
+            if (!item) return;
+            item[prop] = parseFn(el.value);
+            saveAllToStorage();
+            render();
+          };
+          el.addEventListener(reRenderOnChange ? 'change' : 'input', handler);
+        };
+        bindStickerControl('st-size', 'size', v => parseInt(v, 10), true);
+        bindStickerControl('st-rot', 'rotation', v => parseInt(v, 10), true);
+        bindStickerControl('st-opacity', 'opacity', v => parseFloat(v), true);
+        bindStickerControl('st-x', 'x', v => Math.max(0, Math.min(100, parseFloat(v) || 0)), true);
+        bindStickerControl('st-y', 'y', v => Math.max(0, Math.min(100, parseFloat(v) || 0)), true);
+        bindStickerControl('st-anim', 'animation', v => v, true);
+        bindStickerControl('st-replace', 'stickerId', v => v, true);
+
+        const stDelBtn = document.getElementById('st-delete-btn');
+        if (stDelBtn) {
+          stDelBtn.onclick = () => {
+            const target = appState.stickerTargetScreen;
+            d.stickerPlacements[target] = (d.stickerPlacements[target] || []).filter(p => p.id !== appState.selectedStickerPlacementId);
+            appState.selectedStickerPlacementId = null;
+            saveAllToStorage();
+            render();
+          };
+        }
+
+        // Music upload
+        const mp3Inp = document.getElementById('music-mp3-upload');
+        if (mp3Inp) {
+          mp3Inp.onchange = async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const uploaded = await uploadMediaAsset(file, { bucket: 'audio', section: 'music', fileName: file.name, mimeType: file.type || 'audio/mpeg' });
+            d.music.audioUrl = uploaded.url;
+            d.music.audioDataUrl = uploaded.url;
+            d.music.audioFileName = file.name;
+            if (d.music.title === 'Our Birthday Song') {
+              d.music.title = file.name.replace(/\.[^.]+$/, '');
+            }
+            await saveAllToStorage();
+            showToast('MP3 saved persistently 🎵 Click Publish Live to update visitor player.', 'success');
+            render();
+          };
+        }
+        const mClear = document.getElementById('music-clear-btn');
+        if (mClear) {
+          mClear.onclick = async () => {
+            d.music.audioUrl = null;
+            d.music.audioDataUrl = null;
+            d.music.audioFileName = '';
+            await saveAllToStorage();
+            render();
+          };
+        }
+
+        // Theme controls
+        document.querySelectorAll('[data-theme]').forEach(el => {
+          el.addEventListener('input', () => {
+            d.theme[el.getAttribute('data-theme')] = el.value;
+            applyTheme(d.theme);
+          });
+        });
+        const tHearts = document.getElementById('toggle-hearts');
+        if (tHearts) tHearts.onchange = () => { d.theme.floatingHearts = tHearts.checked; saveAllToStorage(); };
+        const tConfetti = document.getElementById('toggle-confetti');
+        if (tConfetti) tConfetti.onchange = () => { d.theme.confettiOnWelcome = tConfetti.checked; saveAllToStorage(); };
+
+        // Sections management
+        const addSecBtn = document.getElementById('add-custom-section-btn');
+        if (addSecBtn) {
+          addSecBtn.onclick = () => {
+            const id = uid('sec');
+            d.sections.push({ id, title: 'New Section ✨', enabled: true, custom: true });
+            d.customSections[id] = { heading: 'New Section ✨', body: '', photo: null };
+            saveAllToStorage();
+            render();
+          };
+        }
+        document.querySelectorAll('[data-sec-toggle]').forEach(cb => {
+          cb.onchange = () => {
+            const s = d.sections.find(x => x.id === cb.getAttribute('data-sec-toggle'));
+            if (s) s.enabled = cb.checked;
+            saveAllToStorage();
+          };
+        });
+        document.querySelectorAll('[data-sec-title]').forEach(inp => {
+          inp.oninput = () => {
+            const s = d.sections.find(x => x.id === inp.getAttribute('data-sec-title'));
+            if (s) s.title = inp.value;
+          };
+        });
+        document.querySelectorAll('[data-custom-body]').forEach(ta => {
+          ta.oninput = () => {
+            const id = ta.getAttribute('data-custom-body');
+            if (!d.customSections[id]) d.customSections[id] = { heading: '', body: '' };
+            d.customSections[id].body = ta.value;
+          };
+        });
+        document.querySelectorAll('[data-sec-move]').forEach(btn => {
+          btn.onclick = () => {
+            const [id, dirStr] = btn.getAttribute('data-sec-move').split(':');
+            const idx = d.sections.findIndex(x => x.id === id);
+            const target = idx + parseInt(dirStr, 10);
+            if (idx >= 0 && target >= 0 && target < d.sections.length) {
+              const [item] = d.sections.splice(idx, 1);
+              d.sections.splice(target, 0, item);
+              saveAllToStorage();
+              render();
+            }
+          };
+        });
+        document.querySelectorAll('[data-sec-del]').forEach(btn => {
+          btn.onclick = async () => {
+            const ok = await showConfirm('Remove Custom Section', 'Delete this custom section?');
+            if (!ok) return;
+            const id = btn.getAttribute('data-sec-del');
+            d.sections = d.sections.filter(x => x.id !== id);
+            delete d.customSections[id];
+            saveAllToStorage();
+            render();
+          };
+        });
+
+        // Security & Cloud
+        const updSitePw = document.getElementById('update-site-pass-btn');
+        if (updSitePw) {
+          updSitePw.onclick = async () => {
+            const v = document.getElementById('new-site-pass').value.trim();
+            if (v.length < 3) return showToast('Please choose a password with at least 3 characters.', 'error');
+            appState.auth.sitePasswordHash = await sha256Hex(v + appState.auth.siteSalt);
+            await saveAllToStorage();
+            document.getElementById('new-site-pass').value = '';
+            showToast('Kavya’s entry password updated 🔐', 'success');
+          };
+        }
+        const updAdminPw = document.getElementById('update-admin-pass-btn');
+        if (updAdminPw) {
+          updAdminPw.onclick = async () => {
+            const v = document.getElementById('new-admin-pass').value.trim();
+            if (v.length < 4) return showToast('Admin password should be at least 4 characters.', 'error');
+            appState.auth.adminPasswordHash = await sha256Hex(v + appState.auth.adminSalt);
+            await saveAllToStorage();
+            document.getElementById('new-admin-pass').value = '';
+            showToast('Admin password updated 🔐', 'success');
+          };
+        }
+        const saveCloud = document.getElementById('save-cloud-btn');
+        if (saveCloud) {
+          saveCloud.onclick = async () => {
+            appState.cloud.supabaseUrl = document.getElementById('cloud-sb-url').value.trim();
+            appState.cloud.supabaseAnonKey = document.getElementById('cloud-sb-key').value.trim();
+            await saveAllToStorage();
+            showToast('Cloud configuration saved ✓', 'success');
+          };
+        }
+      }
+
+      /* =====================================================================
+         15. BOOTSTRAP
+         ===================================================================== */
+      window.addEventListener('DOMContentLoaded', async () => {
+        await loadFromStorage();
+        render();
+      });
+    })();
+  </script>
+</body>
+</html>
